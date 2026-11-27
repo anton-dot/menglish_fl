@@ -4,17 +4,21 @@
 <head>
     <meta charset=utf-8>
     <title>Redirecting...</title>
-    <link rel=canonical href="https://app.menglish.pro/index.html">
-    <meta http-equiv=refresh content="1; url=https://app.menglish.pro/index.html">
+    <link rel="canonical" href="https://menglish.kurakin.pro/">
+    <script>
+        // GitHub Pages serves this file for direct requests to Flutter routes.
+        if (location.pathname !== '/') {
+            const entry = new URL('/', location.origin);
+            entry.searchParams.set('_me_route', location.pathname + location.search + location.hash);
+            location.replace(entry.href);
+        }
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
 </head>
 
 <body>
     <h1>Redirecting...</h1>
-    <a href="https://app.menglish.pro/">Click here if you are not redirected.</a>
-    <script>
-        window.location.replace("https://app.menglish.pro/");
-
-    </script>
+    <a href="/">Click here if you are not redirected.</a>
 </body>
 
 </html>

@@ -188052,9 +188052,9 @@ s=A.V(8)
 r=l.bn(0.1)
 q=A.V(8)
 i=i.y
-return A.dx(n,p,A.Z(p,A.bf(A.oG(new A.aa(B.aJp,A.a7(A.b([k,B.hG,j,B.bb,h,B.hG,new A.a8x(p),B.hG,A.c6(!1,s,!0,A.Z(p,A.B("menglish.pro",p,p,p,p,p,p,p,p,i==null?p:i.bi9(l,B.z0,B.u),p,p,p,p,p),B.i,p,p,new A.X(r,p,p,q,p,p,B.p),p,p,p,p,B.hm,p,p,p),p,!0,p,p,p,p,p,p,p,p,p,new A.ay9(),p,p,p,p,p,p,p)],t.p),B.k,p,B.j,B.z),p),p,6,p,new A.bz(m,B.A)),p,p,p),B.i,p,p,p,p,p,p,p,B.Rz,p,p,p),p,!1,!1)}}
+return A.dx(n,p,A.Z(p,A.bf(A.oG(new A.aa(B.aJp,A.a7(A.b([k,B.hG,j,B.bb,h,B.hG,new A.a8x(p),B.hG,A.c6(!1,s,!0,A.Z(p,A.B("menglish.kurakin.pro",p,p,p,p,p,p,p,p,i==null?p:i.bi9(l,B.z0,B.u),p,p,p,p,p),B.i,p,p,new A.X(r,p,p,q,p,p,B.p),p,p,p,p,B.hm,p,p,p),p,!0,p,p,p,p,p,p,p,p,p,new A.ay9(),p,p,p,p,p,p,p)],t.p),B.k,p,B.j,B.z),p),p,6,p,new A.bz(m,B.A)),p,p,p),B.i,p,p,p,p,p,p,p,B.Rz,p,p,p),p,!1,!1)}}
 A.ay9.prototype={
-$0(){return A.Oe("https://menglish.pro")},
+$0(){return A.Oe("https://menglish.kurakin.pro/")},
 $S:0}
 A.SX.prototype={
 eK(){return A.b([A.f_(new A.aVi(),t.Tw)],t.d)}}

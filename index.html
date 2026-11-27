@@ -16,6 +16,16 @@
     the `--base-href` argument provided to `flutter build`.
   -->
   <base href="/">
+  <link rel="canonical" href="https://menglish.kurakin.pro/">
+  <script>
+    // Restore the deep link before Flutter reads the browser's initial route.
+    const route = new URLSearchParams(location.search).get('_me_route');
+    if (location.pathname === '/' && route && route.startsWith('/') && !route.startsWith('//')) {
+      const target = new URL(location.origin);
+      const url = new URL(route, target);
+      if (url.origin === target.origin) history.replaceState(history.state, '', url.href);
+    }
+  </script>
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
