@@ -1,0 +1,29 @@
+{
+  "id":"ah.memory_workshop","regionId":"archive_heights","sceneId":"oz.memory_workshop.v1",
+  "entryPoints":[
+    {"id":"from_court","position":{"x":0,"z":14.25},"cameraYaw":0},
+    {"id":"from_house","position":{"x":-1.55,"z":-12.45},"cameraYaw":2.7},
+    {"id":"by_spool","position":{"x":0,"z":10.65},"cameraYaw":0},
+    {"id":"by_forks","position":{"x":-6,"z":5.55},"cameraYaw":0},
+    {"id":"by_ledger","position":{"x":5.8,"z":2.15},"cameraYaw":0},
+    {"id":"by_binding","position":{"x":-4.6,"z":-4.63},"cameraYaw":0},
+    {"id":"by_arch","position":{"x":3.65,"z":-9.05},"cameraYaw":0}
+  ],
+  "objectIds":["court_spindle","blue_awning","thread_spool","brass_forks","witness_ledger","binding_frame","listening_arch"],
+  "interactions":[
+    {"id":"exit_0","objectId":"court_spindle","kind":"travel"},
+    {"id":"exit_1","objectId":"blue_awning","kind":"travel"},
+    {"id":"hearBrokenThread","objectId":"thread_spool","kind":"talk"},
+    {"id":"matchVelMeaning","objectId":"brass_forks","kind":"talk"},
+    {"id":"traceVelSource","objectId":"witness_ledger","kind":"talk"},
+    {"id":"orderVelThought","objectId":"binding_frame","kind":"talk"},
+    {"id":"hearVelClear","objectId":"listening_arch","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"hearBrokenThread","sourceId":"loc5/03-fragmented-thoughts","scriptPack":"archive_heights","objectId":"thread_spool","actId":"archive.hearBrokenThread","saveKey":"archive:oz1.loc5.03:spool","requires":"meetArchivistVel","replayAt":"by_spool","action":"hearBrokenThreadAction","before":"hearBrokenThreadBefore","after":"hearBrokenThreadAfter"},
+    {"id":"matchVelMeaning","sourceId":"loc5/03-fragmented-thoughts","scriptPack":"archive_heights","objectId":"brass_forks","actId":"archive.matchVelMeaning","saveKey":"archive:oz1.loc5.03:meaning","requires":"hearBrokenThread","replayAt":"by_forks","action":"matchVelMeaningAction","before":"matchVelMeaningBefore","after":"matchVelMeaningAfter"},
+    {"id":"traceVelSource","sourceId":"loc5/03-fragmented-thoughts","scriptPack":"archive_heights","objectId":"witness_ledger","actId":"archive.traceVelSource","saveKey":"archive:oz1.loc5.03:source","requires":"matchVelMeaning","replayAt":"by_ledger","action":"traceVelSourceAction","before":"traceVelSourceBefore","after":"traceVelSourceAfter"},
+    {"id":"orderVelThought","sourceId":"loc5/03-fragmented-thoughts","scriptPack":"archive_heights","objectId":"binding_frame","actId":"archive.orderVelThought","saveKey":"archive:oz1.loc5.03:join","requires":"traceVelSource","replayAt":"by_binding","action":"orderVelThoughtAction","before":"orderVelThoughtBefore","after":"orderVelThoughtAfter"},
+    {"id":"hearVelClear","sourceId":"loc5/03-fragmented-thoughts","scriptPack":"archive_heights","objectId":"listening_arch","actId":"archive.hearVelClear","saveKey":"archive:oz1.loc5.03:voice","requires":"orderVelThought","replayAt":"by_arch","action":"hearVelClearAction","before":"hearVelClearBefore","after":"hearVelClearAfter"}
+  ]
+}

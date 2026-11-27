@@ -1,0 +1,15 @@
+{
+  "id":"S18",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":["Q01.05"],
+  "requiresStory":"laceEasternStay",
+  "replayAt":"by_lamp",
+  "journalTitle":{"en":"Light for the next traveller","ru":"Свет для путника"},
+  "objectives":[
+    {"id":"offer","mapId":"ag.gateway","objectId":"lantern_case","interactionId":"pathlamp_offer","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Ask the keeper about the dark bend","ru":"Спросить Стража о тёмном повороте"}},
+    {"id":"light","mapId":"ag.gateway","objectId":"overlook_lens","interactionId":"pathlamp_light","event":"dialogueBeatCompleted","requires":["offer"],"journalTitle":{"en":"Aim the lamp at the side path","ru":"Направить фонарь на тропу"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":["aurora_path_lit"]
+}

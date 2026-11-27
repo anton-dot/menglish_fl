@@ -1,0 +1,20 @@
+{
+  "id": "memory_field",
+  "maps": [{"id": "mf.clearing", "file": "maps/mf.clearing.json"}, {"id": "mf.mist_grove", "file": "maps/mf.mist_grove.json"}, {"id": "mf.school", "file": "maps/mf.school.json"}, {"id": "mf.memory_wall", "file": "maps/mf.memory_wall.json"}, {"id": "mf.mist_terrace", "file": "maps/mf.mist_terrace.json"}, {"id":"mf.tin_crossing","file":"maps/mf.tin_crossing.json"},{"id":"mf.lost_items","file":"maps/mf.lost_items.json"}],
+  "transitions": [
+    {"id": "memory_to_creek", "fromMapId": "mf.clearing", "exitObjectId": "yellow_path", "toMapId": "yp.creek", "entryAnchorId": "from_memory"},
+    {"id": "clearing_to_grove", "fromMapId": "mf.clearing", "exitObjectId": "calling_reeds", "toMapId": "mf.mist_grove", "entryAnchorId": "from_clearing", "requiresStory": "hearEli","routeHint":"schoolViaReeds"},
+    {"id": "grove_to_clearing", "fromMapId": "mf.mist_grove", "exitObjectId": "clearing_path", "toMapId": "mf.clearing", "entryAnchorId": "by_reeds"},
+    {"id": "grove_to_school", "fromMapId": "mf.mist_grove", "exitObjectId": "school_arch", "toMapId": "mf.school", "entryAnchorId": "from_grove", "requiresStory": "freeEli","routeHint":"schoolApproach"},
+    {"id": "school_to_grove", "fromMapId": "mf.school", "exitObjectId": "grove_path", "toMapId": "mf.mist_grove", "entryAnchorId": "by_arch"},
+    {"id": "school_to_wall", "fromMapId": "mf.school", "exitObjectId": "lantern_path", "toMapId": "mf.memory_wall", "entryAnchorId": "from_school", "requiresStory": "pocketMonster","routeHint":"terraceViaWall"},
+    {"id": "wall_to_school", "fromMapId": "mf.memory_wall", "exitObjectId": "school_path", "toMapId": "mf.school", "entryAnchorId": "by_lantern"},
+    {"id": "wall_to_terrace", "fromMapId": "mf.memory_wall", "exitObjectId": "terrace_path", "toMapId": "mf.mist_terrace", "entryAnchorId": "from_wall", "requiresStory": "crossMemoryWall","routeHint":"terraceApproach"},
+    {"id": "terrace_to_wall", "fromMapId": "mf.mist_terrace", "exitObjectId": "wall_path", "toMapId": "mf.memory_wall", "entryAnchorId": "from_terrace"},
+    {"id":"terrace_to_crossing","fromMapId":"mf.mist_terrace","exitObjectId":"copper_posts","toMapId":"mf.tin_crossing","entryAnchorId":"from_terrace","requiresStory":"mistSignal","routeHint":"toCrossing"},
+    {"id":"crossing_to_terrace","fromMapId":"mf.tin_crossing","exitObjectId":"terrace_return","toMapId":"mf.mist_terrace","entryAnchorId":"from_crossing","routeHint":"backToTerrace"},
+    {"id":"crossing_to_forest","fromMapId":"mf.tin_crossing","exitObjectId":"tin_arch","toMapId":"tw.forest","entryAnchorId":"from_crossing","requiresStory":"chooseTinWood","routeHint":"enterTinWood"},
+    {"id":"school_to_bureau","fromMapId":"mf.school","exitObjectId":"bureau_gate","toMapId":"mf.lost_items","entryAnchorId":"from_school","requiresStory":"schoolNotebook","routeHint":"enterBureau"},
+    {"id":"bureau_to_school","fromMapId":"mf.lost_items","exitObjectId":"yard_gate","toMapId":"mf.school","entryAnchorId":"from_bureau","routeHint":"leaveBureau"}
+  ]
+}

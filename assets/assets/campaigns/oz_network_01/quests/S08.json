@@ -1,0 +1,10 @@
+{
+  "id":"S08","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"standWithLeon","replayAt":"by_lamp",
+  "journalTitle":{"en":"The lamp Leon carries","ru":"Фонарь в лапах Леона"},
+  "objectives":[
+    {"id":"offer","mapId":"gl.gallery","objectId":"lamp_nest","interactionId":"lamp_offer","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Meet Leon at the amber lamp on the side path","ru":"Встретиться с Леоном у янтарного фонаря на боковой дорожке"}},
+    {"id":"route","mapId":"gl.gallery","objectId":"turn_chevron","interactionId":"lamp_route","event":"dialogueBeatCompleted","requires":["offer"],"journalTitle":{"en":"Read the chevron and guide Leon to the far stand","ru":"Прочитать стрелку и подсказать Леону путь к дальней стойке"}},
+    {"id":"rest","mapId":"gl.gallery","objectId":"far_plinth","interactionId":"lamp_rest","event":"dialogueBeatCompleted","requires":["route"],"journalTitle":{"en":"Meet Leon at the lit landing","ru":"Подойти к Леону на освещённой площадке"}}
+  ],
+  "rewardItems":{},"completionFlags":["leon_landing_lit"]
+}

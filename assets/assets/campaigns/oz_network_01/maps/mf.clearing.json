@@ -1,0 +1,27 @@
+{
+  "id": "mf.clearing", "regionId": "memory_field", "sceneId": "oz.memory_clearing.v4",
+  "entryPoints": [
+    {"id": "from_creek", "position": {"x": 0, "z": 20}, "cameraYaw": 0},
+    {"id": "pavilion_approach", "position": {"x": 10, "z": -25}, "cameraYaw": -0.24},
+    {"id": "echo_approach", "position": {"x": -3.5, "z": -8}, "cameraYaw": -0.94},
+    {"id": "by_reeds", "position": {"x": -13, "z": -16}, "cameraYaw": -0.8}
+  ],
+  "objectIds": ["yellow_path", "memory_beacon", "memory_box", "memory_pool", "school_satchel", "calling_reeds", "album_boat"],
+  "interactions": [
+    {"id": "return_yellow_pathway", "objectId": "yellow_path", "kind": "travel"},
+    {"id": "memory_arrival", "objectId": "memory_beacon", "kind": "talk"},
+    {"id": "inspect_memory_box", "objectId": "memory_box", "kind": "inspect"},
+    {"id": "inspect_memory_pool", "objectId": "memory_pool", "kind": "inspect"},
+    {"id": "read_school_satchel", "objectId": "school_satchel", "kind": "talk"},
+    {"id": "listen_to_reeds", "objectId": "calling_reeds", "kind": "talk"},
+    {"id": "enter_mist_grove", "objectId": "calling_reeds", "kind": "travel"},
+    {"id": "read_boat_print", "objectId": "album_boat", "kind":"inspect"}
+  ],
+  "storyLinks": [
+    {"id":"arrival","scriptPack":"memory_field","sourceId":"loc2/01-welcome-to-memory","objectId":"memory_beacon","actId":"departure.arrival","saveKey":"departure:oz1.y16.1:arrival","action":"talk","before":"arrival","after":"arrival"},
+    {"id":"describeBox","scriptPack":"memory_field","sourceId":"loc2/02-what-is-this","objectId":"memory_box","actId":"memory.describeBox","saveKey":"memory:oz1.loc2.02:box","requires":"arrival","action":"openBox","before":"box","after":"boxRemembered"},
+    {"id":"mineOrYours","scriptPack":"memory_field","sourceId":"loc2/03-mine-or-yours","objectId":"school_satchel","actId":"memory.mineOrYours","saveKey":"memory:oz1.loc2.03:satchel","requires":"describeBox","replayAt":"pavilion_approach","action":"checkSatchel","before":"satchelWaiting","after":"satchelRemembered"},
+    {"id":"teacherVoice","scriptPack":"memory_field","sourceId":"loc2/04-i-remember-a-voice","objectId":"memory_pool","actId":"memory.teacherVoice","saveKey":"memory:oz1.loc2.04:voice","requires":"mineOrYours","replayAt":"echo_approach","action":"listenAtPool","before":"pool","after":"classroomRemembered"},
+    {"id":"hearEli","scriptPack":"memory_field","sourceId":"loc2/05-a-friend-from-the-past","objectId":"calling_reeds","actId":"memory.hearEli","saveKey":"memory:oz1.loc2.05:call","requires":"teacherVoice","replayAt":"by_reeds","action":"listenReeds","before":"quietReeds","after":"groveOpen"}
+  ]
+}

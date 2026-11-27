@@ -1,0 +1,33 @@
+{
+  "id":"en.core",
+  "regionId":"emerald_network",
+  "sceneId":"oz.emerald_core.v1",
+  "entryPoints":[
+    {"id":"from_courtyard","position":{"x":0,"z":14.7},"cameraYaw":0},
+    {"id":"by_master","position":{"x":-0.54,"z":11.72},"cameraYaw":0},
+    {"id":"by_circuit","position":{"x":-5.47,"z":5.53},"cameraYaw":0},
+    {"id":"by_refusal","position":{"x":5.67,"z":1.04},"cameraYaw":0},
+    {"id":"by_decision","position":{"x":-5.02,"z":-3.47},"cameraYaw":0},
+    {"id":"by_light","position":{"x":5.36,"z":-6.62},"cameraYaw":0},
+    {"id":"by_leap","position":{"x":-1.76,"z":-10.89},"cameraYaw":0}
+  ],
+  "objectIds":["mirror_arch","day_seam","voice_prism","guide_circuit","answer_rail","leon_landing","witness_lens","witness_rail"],
+  "interactions":[
+    {"id":"to_mirror","objectId":"mirror_arch","kind":"travel"},
+    {"id":"wake_at_school","objectId":"day_seam","kind":"travel"},
+    {"id":"askMasterName","objectId":"voice_prism","kind":"talk"},
+    {"id":"openMasterCircuit","objectId":"guide_circuit","kind":"activate"},
+    {"id":"answerMasterOffer","objectId":"answer_rail","kind":"talk"},
+    {"id":"hearLeonChoose","objectId":"leon_landing","kind":"talk"},
+    {"id":"aimWitnessLight","objectId":"witness_lens","kind":"activate"},
+    {"id":"watchLeonLeap","objectId":"witness_rail","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"askMasterName","sourceId":"loc10/03-the-master-of-the-net","scriptPack":"emerald_network","objectId":"voice_prism","actId":"emerald.askMasterName","saveKey":"emerald:oz1.loc10.03:master","requires":"tellMirrorStory","replayAt":"by_master","action":"askMasterNameAction","before":"askMasterName","after":"askMasterNameAfter"},
+    {"id":"openMasterCircuit","sourceId":"loc10/03-the-master-of-the-net","objectId":"guide_circuit","actId":"emerald.openMasterCircuit","saveKey":"emerald:oz1.loc10.03:circuit","requires":"askMasterName","replayAt":"by_circuit","action":"openMasterCircuitAction","before":"openMasterCircuit","after":"openMasterCircuitAfter"},
+    {"id":"answerMasterOffer","sourceId":"loc10/03-the-master-of-the-net","scriptPack":"emerald_network","objectId":"answer_rail","actId":"emerald.answerMasterOffer","saveKey":"emerald:oz1.loc10.03:refusal","requires":"openMasterCircuit","replayAt":"by_refusal","action":"answerMasterOfferAction","before":"answerMasterOffer","after":"answerMasterOfferAfter"},
+    {"id":"hearLeonChoose","sourceId":"loc10/04-leons-leap","scriptPack":"emerald_network","objectId":"leon_landing","actId":"emerald.hearLeonChoose","saveKey":"emerald:oz1.loc10.04:decision","requires":"answerMasterOffer","replayAt":"by_decision","action":"hearLeonChooseAction","before":"hearLeonChoose","after":"hearLeonChooseAfter"},
+    {"id":"aimWitnessLight","sourceId":"loc10/04-leons-leap","objectId":"witness_lens","actId":"emerald.aimWitnessLight","saveKey":"emerald:oz1.loc10.04:light","requires":"hearLeonChoose","replayAt":"by_light","action":"aimWitnessLightAction","before":"aimWitnessLight","after":"aimWitnessLightAfter"},
+    {"id":"watchLeonLeap","sourceId":"loc10/04-leons-leap","scriptPack":"emerald_network","objectId":"witness_rail","actId":"emerald.watchLeonLeap","saveKey":"emerald:oz1.loc10.04:leap","requires":"aimWitnessLight","replayAt":"by_leap","action":"watchLeonLeapAction","before":"watchLeonLeap","after":"watchLeonLeapAfter"}
+  ]
+}

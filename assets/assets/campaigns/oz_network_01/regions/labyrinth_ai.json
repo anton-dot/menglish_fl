@@ -1,0 +1,14 @@
+{
+  "id":"labyrinth_ai",
+  "maps":[{"id":"la.entry","file":"maps/la.entry.json"},{"id":"la.loops","file":"maps/la.loops.json"},{"id":"la.doubles","file":"maps/la.doubles.json"},{"id":"la.core_garden","file":"maps/la.core_garden.json"}],
+  "transitions":[
+    {"id":"labyrinth_to_archive","fromMapId":"la.entry","exitObjectId":"archive_ramp","toMapId":"ah.route_terrace","entryAnchorId":"from_labyrinth","routeHint":"backToMapTerrace"},
+    {"id":"spiral_to_signs","fromMapId":"la.entry","exitObjectId":"spiral_gate","toMapId":"la.loops","entryAnchorId":"from_spiral","requiresStory":"answerSisterEcho","routeHint":"toFalseExits"},
+    {"id":"signs_to_spiral","fromMapId":"la.loops","exitObjectId":"spiral_ramp","toMapId":"la.entry","entryAnchorId":"from_signs","routeHint":"backToLoop"},
+    {"id":"signs_to_doubles","fromMapId":"la.loops","exitObjectId":"shadow_arch","toMapId":"la.doubles","entryAnchorId":"from_signs","requiresStory":"walkPastSigns","routeHint":"toDoubleRooms"},
+    {"id":"doubles_to_signs","fromMapId":"la.doubles","exitObjectId":"marked_arch","toMapId":"la.loops","entryAnchorId":"from_doubles","routeHint":"backToSigns"},
+    {"id":"doubles_to_garden","fromMapId":"la.doubles","exitObjectId":"garden_arch","toMapId":"la.core_garden","entryAnchorId":"from_doubles","requiresStory":"unlatchTogether","routeHint":"toListeningGarden"},
+    {"id":"garden_to_doubles","fromMapId":"la.core_garden","exitObjectId":"braided_ramp","toMapId":"la.doubles","entryAnchorId":"from_garden","routeHint":"backToDoubles"},
+    {"id":"terrace_to_station","fromMapId":"la.loops","exitObjectId":"service_way","toMapId":"bs.station","entryAnchorId":"from_terrace","requiresStory":"chooseServiceWay","routeHint":"toBugStation"}
+  ]
+}

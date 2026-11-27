@@ -1,0 +1,33 @@
+{
+  "id":"gl.gallery","regionId":"glass_lands","sceneId":"oz.witness_gallery.v2",
+  "entryPoints":[
+    {"id":"from_beds","position":{"x":0,"z":14.4},"cameraYaw":-0.19},
+    {"id":"from_crystal","position":{"x":3.7,"z":-11.9},"cameraYaw":-1.35},
+    {"id":"by_line","position":{"x":-4.5,"z":10.1},"cameraYaw":0},
+    {"id":"by_screen","position":{"x":3.4,"z":6.55},"cameraYaw":0},
+    {"id":"by_trace","position":{"x":-4.5,"z":1.55},"cameraYaw":0},
+    {"id":"by_frame","position":{"x":1.2,"z":-5.15},"cameraYaw":0},
+    {"id":"by_friend","position":{"x":-4.2,"z":-10.75},"cameraYaw":0},
+    {"id":"by_lamp","position":{"x":-7.1,"z":-7.7},"cameraYaw":0}
+  ],
+  "objectIds":["back_flags","plumb_arch","screen_crank","witness_sill","echo_frame","friend_mark","lamp_nest","turn_chevron","far_plinth","split_ribbon"],
+  "interactions":[
+    {"id":"to_beds","objectId":"back_flags","kind":"travel"},
+    {"id":"to_crystal","objectId":"split_ribbon","kind":"travel"},
+    {"id":"look","objectId":"plumb_arch","kind":"talk"},
+    {"id":"turn","objectId":"screen_crank","kind":"activate"},
+    {"id":"describe","objectId":"witness_sill","kind":"talk"},
+    {"id":"hear","objectId":"echo_frame","kind":"talk"},
+    {"id":"stand","objectId":"friend_mark","kind":"talk"},
+    {"id":"lamp_offer","objectId":"lamp_nest","kind":"talk"},
+    {"id":"lamp_route","objectId":"turn_chevron","kind":"talk"},
+    {"id":"lamp_rest","objectId":"far_plinth","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"seeGalleryLine","sourceId":"loc4/06-tyne-speaks-on-truth","scriptPack":"glass_lands","objectId":"plumb_arch","actId":"glass.seeGalleryLine","saveKey":"glass:oz1.loc4.06:line","requires":"shareLexisDoubt","replayAt":"by_line","action":"studyCord","before":"twoLines","after":"testProposed"},
+    {"id":"turnGalleryScreen","sourceId":"loc4/06-tyne-speaks-on-truth","objectId":"screen_crank","actId":"glass.turnGalleryScreen","saveKey":"glass:oz1.loc4.06:turn","requires":"seeGalleryLine","replayAt":"by_screen","action":"turnScreen","before":"stillScreen","after":"oneLine"},
+    {"id":"tellGalleryTruth","sourceId":"loc4/06-tyne-speaks-on-truth","scriptPack":"glass_lands","objectId":"witness_sill","actId":"glass.tellGalleryTruth","saveKey":"glass:oz1.loc4.06:tell","requires":"turnGalleryScreen","replayAt":"by_trace","action":"tellWhatMoved","before":"waitForTurn","after":"truthTold"},
+    {"id":"hearLeonsDouble","sourceId":"loc4/07-leon-reflects","scriptPack":"glass_lands","objectId":"echo_frame","actId":"glass.hearLeonsDouble","saveKey":"glass:oz1.loc4.07:double","requires":"tellGalleryTruth","replayAt":"by_frame","action":"hearDouble","before":"quietDouble","after":"leonSteady"},
+    {"id":"standWithLeon","sourceId":"loc4/07-leon-reflects","scriptPack":"glass_lands","objectId":"friend_mark","actId":"glass.standWithLeon","saveKey":"glass:oz1.loc4.07:stand","requires":"hearLeonsDouble","replayAt":"by_friend","action":"standBeside","before":"emptyMark","after":"glassQuiet"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "Q01.05", "rewardVersion": 1, "prerequisites": ["Q01.04"],
+  "journalTitle": {"en": "The road to Memory Field", "ru": "Дорога на Поле памяти"},
+  "objectives": [
+    {"id": "request", "journalTitle": {"en": "Talk to Buzz about leaving", "ru": "Поговорить с Баззом об отъезде"}, "mapId": "yp.garden", "objectId": "buzz", "interactionId": "departure_request", "event": "dialogueBeatCompleted", "requires": []},
+    {"id": "route", "journalTitle": {"en": "Light the signpost at the fork", "ru": "Зажечь указатель на развилке"}, "mapId": "yp.creek", "objectId": "far_fork", "interactionId": "prepare_far_route", "event": "interactionCompleted", "requires": ["request"]},
+    {"id": "pip", "journalTitle": {"en": "Say goodbye to Pip", "ru": "Попрощаться с Пипом"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "departure_pip", "event": "dialogueBeatCompleted", "requires": ["route"]},
+    {"id": "luma", "journalTitle": {"en": "Say goodbye to Luma", "ru": "Попрощаться с Лумой"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "departure_luma", "event": "dialogueBeatCompleted", "requires": ["route"]},
+    {"id": "goodbyes", "journalTitle": {"en": "Say goodbye to Buzz in the garden", "ru": "Попрощайся с Баззом в саду"}, "mapId": "yp.garden", "objectId": "buzz", "interactionId": "departure_goodbyes", "event": "dialogueBeatCompleted", "requires": ["pip", "luma"]},
+    {"id": "departure", "journalTitle": {"en": "Tell Buzz if you are ready to leave", "ru": "Скажи Баззу, готова ли ты идти дальше"}, "mapId": "yp.garden", "objectId": "buzz", "interactionId": "departure_ready", "event": "dialogueBeatCompleted", "requires": ["goodbyes"]}
+  ],
+  "rewardItems": {}, "completionFlags": ["yellow_pathway_departure_ready"]
+}

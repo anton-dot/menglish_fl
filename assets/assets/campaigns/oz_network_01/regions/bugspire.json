@@ -1,0 +1,19 @@
+{
+  "id":"bugspire",
+  "maps":[
+    {"id":"bs.station","file":"maps/bs.station.json"},
+    {"id":"bs.echo_tunnel","file":"maps/bs.echo_tunnel.json"},
+    {"id":"bs.broken_walkway","file":"maps/bs.broken_walkway.json"},
+    {"id":"bs.rift","file":"maps/bs.rift.json"}
+  ],
+  "transitions":[
+    {"id":"station_to_terrace","fromMapId":"bs.station","exitObjectId":"terrace_steps","toMapId":"la.loops","entryAnchorId":"from_station","routeHint":"backToDawnRail"},
+    {"id":"station_to_echo","fromMapId":"bs.station","exitObjectId":"tunnel_steps","toMapId":"bs.echo_tunnel","entryAnchorId":"from_station","requiresStory":"compareSenderSlips","routeHint":"toPipeTunnel"},
+    {"id":"echo_to_station","fromMapId":"bs.echo_tunnel","exitObjectId":"station_ladder","toMapId":"bs.station","entryAnchorId":"from_tunnel","routeHint":"backToShelf"},
+    {"id":"echo_to_walkway","fromMapId":"bs.echo_tunnel","exitObjectId":"walkway_stair","toMapId":"bs.broken_walkway","entryAnchorId":"from_tunnel","requiresStory":"markLivePipe","routeHint":"toSalvageWalk"},
+    {"id":"walkway_to_echo","fromMapId":"bs.broken_walkway","exitObjectId":"echo_steps","toMapId":"bs.echo_tunnel","entryAnchorId":"from_walkway","routeHint":"backToPipes"},
+    {"id":"walkway_to_rift","fromMapId":"bs.broken_walkway","exitObjectId":"seam_gate","toMapId":"bs.rift","entryAnchorId":"from_walkway","requiresStory":"readLivingSeam","routeHint":"toSplitCircuit"},
+    {"id":"rift_to_walkway","fromMapId":"bs.rift","exitObjectId":"bridge_arch","toMapId":"bs.broken_walkway","entryAnchorId":"from_rift","routeHint":"backToDeck"},
+    {"id":"rift_to_shore","fromMapId":"bs.rift","exitObjectId":"quiet_cut","toMapId":"nz.silent_shore","entryAnchorId":"from_rift","routeHint":"toSilentShore","requiresStory":"soundFarLip"}
+  ]
+}

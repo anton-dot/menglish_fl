@@ -1,0 +1,18 @@
+{
+  "id": "Q01.03",
+  "rewardVersion": 1,
+  "prerequisites": ["Q01.02"],
+  "journalTitle": {"en": "The darkened garden", "ru": "Погасший сад"},
+  "objectives": [
+    {"id": "request", "journalTitle": {"en": "Find Luma by the lotus pool", "ru": "Найди Луму у пруда с лотосом"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "luma_request", "event": "dialogueBeatCompleted", "requires": []},
+    {"id": "light", "journalTitle": {"en": "Collect two garden lights", "ru": "Взять два садовых огонька"}, "mapId": "yp.garden", "objectId": "light_well", "interactionId": "collect_garden_light", "event": "interactionCompleted", "requires": ["request"], "grants": {"garden_light": 2}},
+    {"id": "blue_flower", "journalTitle": {"en": "Wake the blue flower", "ru": "Разбудить синий цветок"}, "mapId": "yp.garden", "objectId": "blue_flower", "interactionId": "restore_blue_flower", "event": "interactionCompleted", "requires": ["light"], "costs": {"garden_light": 1}},
+    {"id": "gold_flower", "journalTitle": {"en": "Wake the yellow flower", "ru": "Разбудить жёлтый цветок"}, "mapId": "yp.garden", "objectId": "gold_flower", "interactionId": "restore_gold_flower", "event": "interactionCompleted", "requires": ["light"], "costs": {"garden_light": 1}},
+    {"id": "ready", "journalTitle": {"en": "Go to the garden panel and talk to Buzz", "ru": "Подойди к садовой панели и поговори с Баззом"}, "mapId": "yp.garden", "objectId": "garden_panel_red", "interactionId": "garden_readiness", "event": "dialogueBeatCompleted", "requires": ["blue_flower", "gold_flower"]},
+    {"id": "panel", "journalTitle": {"en": "Switch on the red light", "ru": "Включить красный огонёк"}, "mapId": "yp.garden", "objectId": "garden_panel_red", "interactionId": "garden_panel_on", "event": "interactionCompleted", "requires": ["ready"]},
+    {"id": "ack", "journalTitle": {"en": "Tell Buzz the red light is on", "ru": "Скажи Баззу, что красный огонёк горит"}, "mapId": "yp.garden", "objectId": "garden_panel_red", "interactionId": "garden_panel_ack", "event": "dialogueBeatCompleted", "requires": ["panel"]},
+    {"id": "thanks", "journalTitle": {"en": "Return to Luma", "ru": "Вернуться к Луме"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "luma_thanks", "event": "dialogueBeatCompleted", "requires": ["ack"]}
+  ],
+  "rewardItems": {},
+  "completionFlags": ["garden_restored"]
+}

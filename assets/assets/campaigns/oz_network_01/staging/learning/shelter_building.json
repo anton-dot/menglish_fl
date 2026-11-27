@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "lexemes": [
+    {"id": "frame", "word": "frame", "translations": {"en": "frame", "ru": "каркас", "vi": "khung", "hi": "ढाँचा", "de": "Rahmen", "zh": "框架", "id": "kerangka", "pt": "estrutura", "fr": "ossature", "tr": "iskelet", "th": "โครง"}},
+    {"id": "roof", "word": "roof", "translations": {"en": "roof", "ru": "крыша", "vi": "mái nhà", "hi": "छत", "de": "Dach", "zh": "屋顶", "id": "atap", "pt": "telhado", "fr": "toit", "tr": "çatı", "th": "หลังคา"}},
+    {"id": "door", "word": "door", "translations": {"en": "door", "ru": "дверь", "vi": "cửa", "hi": "दरवाज़ा", "de": "Tür", "zh": "门", "id": "pintu", "pt": "porta", "fr": "porte", "tr": "kapı", "th": "ประตู"}}
+  ]
+}

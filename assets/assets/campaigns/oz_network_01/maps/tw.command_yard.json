@@ -1,0 +1,26 @@
+{
+  "id":"tw.command_yard","regionId":"tin_wood","sceneId":"oz.command_yard.v3",
+  "entryPoints":[
+    {"id":"from_gate","position":{"x":0,"z":13.1},"cameraYaw":-0.34},
+    {"id":"by_keeper","position":{"x":-4.8,"z":7.7},"cameraYaw":0},
+    {"id":"by_lens","position":{"x":-6.3,"z":0.3},"cameraYaw":0},
+    {"id":"by_lever","position":{"x":0,"z":0.35},"cameraYaw":0},
+    {"id":"by_receiver","position":{"x":6.5,"z":0.2},"cameraYaw":0},
+    {"id":"from_cut","position":{"x":9,"z":2.7},"cameraYaw":-1.05}
+  ],
+  "objectIds":["gate_return","shift_keeper","optical_bench","dispatch_lever","receiving_bench","root_path"],
+  "interactions":[
+    {"id":"return_to_gate","objectId":"gate_return","kind":"travel"},
+    {"id":"meet_tyne","objectId":"shift_keeper","kind":"talk"},
+    {"id":"look_through_lens","objectId":"optical_bench","kind":"inspect"},
+    {"id":"send_load","objectId":"dispatch_lever","kind":"activate"},
+    {"id":"ask_about_tyne","objectId":"receiving_bench","kind":"talk"},
+    {"id":"leave_for_cut","objectId":"root_path","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"tyneRoutine","sourceId":"loc3/03-the-rules-are-clear","scriptPack":"tin_wood","objectId":"shift_keeper","actId":"tin.tyneRoutine","saveKey":"tin:oz1.loc3.03:routine","requires":"crossTinGate","replayAt":"by_keeper","action":"meetShiftKeeper","before":"keeperWaiting","after":"visitorAdmitted"},
+    {"id":"yardLens","sourceId":"loc3/04-what-do-you-see","scriptPack":"tin_wood","objectId":"optical_bench","actId":"tin.yardLens","saveKey":"tin:oz1.loc3.04:lens","requires":"tyneRoutine","replayAt":"by_lens","action":"shareYardLens","before":"lensOffline","after":"lensShared"},
+    {"id":"dispatchTrolley","sourceId":"loc3/04-what-do-you-see","objectId":"dispatch_lever","actId":"tin.dispatchTrolley","saveKey":"tin:oz1.loc3.04:dispatch","requires":"yardLens","replayAt":"by_lever","action":"sendTrolley","before":"leverWaiting","after":"loadSent"},
+    {"id":"tyneQuestion","sourceId":"loc3/04-what-do-you-see","scriptPack":"tin_wood","objectId":"receiving_bench","actId":"tin.tyneQuestion","saveKey":"tin:oz1.loc3.04:question","requires":"dispatchTrolley","replayAt":"by_receiver","action":"askBuzzHere","before":"noLoadYet","after":"yardRemembered"}
+  ]
+}

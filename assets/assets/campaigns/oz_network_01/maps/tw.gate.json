@@ -1,0 +1,23 @@
+{
+  "id":"tw.gate","regionId":"tin_wood","sceneId":"oz.tin_gate.v2",
+  "entryPoints":[
+    {"id":"from_forest","position":{"x":0,"z":13.8},"cameraYaw":0},
+    {"id":"by_drive","position":{"x":-4.6,"z":7.8},"cameraYaw":0},
+    {"id":"by_signal","position":{"x":4.2,"z":-3.1},"cameraYaw":0},
+    {"id":"before_shutter","position":{"x":0,"z":-7.7},"cameraYaw":0},
+    {"id":"from_yard","position":{"x":4.5,"z":-14.1},"cameraYaw":-2.78}
+  ],
+  "objectIds":["forest_path","drive_bay","signal_bay","inner_sill","shift_path"],
+  "interactions":[
+    {"id":"back_to_lamps","objectId":"forest_path","kind":"travel"},
+    {"id":"inspect_drive","objectId":"drive_bay","kind":"inspect"},
+    {"id":"inspect_signal","objectId":"signal_bay","kind":"inspect"},
+    {"id":"enter_passage","objectId":"inner_sill","kind":"walk"},
+    {"id":"follow_shift_tracks","objectId":"shift_path","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"gateCrew","sourceId":"loc3/02-meet-the-gate","scriptPack":"tin_wood","objectId":"drive_bay","actId":"tin.gateCrew","saveKey":"tin:oz1.loc3.02:crew","requires":"forestRhythm","replayAt":"by_drive","action":"describeDrive","before":"driveQuiet","after":"driveOpen"},
+    {"id":"gateSignal","sourceId":"loc3/02-meet-the-gate","scriptPack":"tin_wood","objectId":"signal_bay","actId":"tin.gateSignal","saveKey":"tin:oz1.loc3.02:signal","requires":"gateCrew","replayAt":"by_signal","action":"readSignal","before":"signalQuiet","after":"signalOpen"},
+    {"id":"crossTinGate","sourceId":"loc3/02-meet-the-gate","objectId":"inner_sill","actId":"tin.crossTinGate","saveKey":"tin:oz1.loc3.02:cross","requires":"gateSignal","replayAt":"before_shutter","action":"crossTinGate","before":"signalQuiet","after":"pastTinGate"}
+  ]
+}

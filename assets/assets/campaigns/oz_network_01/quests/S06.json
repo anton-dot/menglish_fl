@@ -1,0 +1,10 @@
+{
+  "id":"S06","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"lightShopBench","replayAt":"by_helper",
+  "journalTitle":{"en":"Which box, which shelf?","ru":"Какой ящик и куда?"},
+  "objectives":[
+    {"id":"request","mapId":"tw.relay","objectId":"literal_helper","interactionId":"wake_helper","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Meet the helper holding a box at the side bench","ru":"Познакомиться с помощником, который держит ящик у верстака"}},
+    {"id":"ask","mapId":"tw.relay","objectId":"bench_labels","interactionId":"read_labels","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Check the destination label on the packing list","ru":"Проверить место назначения в упаковочном листе"}},
+    {"id":"place","mapId":"tw.relay","objectId":"literal_helper","interactionId":"set_box","event":"dialogueBeatCompleted","requires":["ask"],"journalTitle":{"en":"Tell the helper exactly where to put the box","ru":"Сказать помощнику, куда именно поставить ящик"}}
+  ],
+  "rewardItems":{},"completionFlags":["helper_delivered_box"]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "Q01.01",
+  "rewardVersion": 1,
+  "prerequisites": [],
+  "journalTitle": {"en": "Awakening", "ru": "Пробуждение"},
+  "objectives": [
+    {"id": "contact", "journalTitle": {"en": "Find Buzz", "ru": "Найти Базза"}, "mapId": "yp.garden", "objectId": "buzz", "interactionId": "talk_buzz", "event": "dialogueBeatCompleted", "requires": []},
+    {"id": "path", "journalTitle": {"en": "Wake the yellow path", "ru": "Разбудить жёлтую дорожку"}, "mapId": "yp.garden", "objectId": "path", "interactionId": "activate_path", "event": "interactionCompleted", "requires": ["contact"]},
+    {"id": "blue", "journalTitle": {"en": "Restore the blue signal", "ru": "Восстановить синий сигнал"}, "mapId": "yp.garden", "objectId": "crystal", "interactionId": "listen_crystal", "event": "interactionCompleted", "requires": ["path"]},
+    {"id": "red", "journalTitle": {"en": "Activate the red beacon", "ru": "Включить красный маяк"}, "mapId": "yp.garden", "objectId": "red", "interactionId": "activate_red", "event": "interactionCompleted", "requires": ["path"]},
+    {"id": "greeting", "journalTitle": {"en": "Return to Buzz", "ru": "Вернуться к Баззу"}, "mapId": "yp.garden", "objectId": "buzz", "interactionId": "talk_buzz", "event": "dialogueBeatCompleted", "requires": ["blue", "red"]}
+  ],
+  "rewardItems": {},
+  "completionFlags": ["awakening_restored"]
+}

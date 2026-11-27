@@ -1,0 +1,15 @@
+{
+  "id":"S20",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":["Q01.05"],
+  "requiresStory":"finishClass",
+  "replayAt":"by_keepsake",
+  "journalTitle":{"en":"A keepsake for your book","ru":"Память для твоей книги"},
+  "objectives":[
+    {"id":"select","mapId":"en.classroom","objectId":"keepsake_tray","interactionId":"chronicle_select","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Choose a keepsake for the book","ru":"Выбрать памятную вещь для книги"}},
+    {"id":"mount","mapId":"en.classroom","objectId":"album_stand","interactionId":"chronicle_mount","event":"dialogueBeatCompleted","requires":["select"],"journalTitle":{"en":"Fit the keepsake to the cover","ru":"Закрепить вещь на обложке"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":["emerald_book_bound"]
+}

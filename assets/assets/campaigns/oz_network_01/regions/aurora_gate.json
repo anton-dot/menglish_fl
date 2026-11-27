@@ -1,0 +1,16 @@
+{
+  "id":"aurora_gate",
+  "maps":[
+    {"id":"ag.valley","file":"maps/ag.valley.json"},
+    {"id":"ag.trial_gardens","file":"maps/ag.trial_gardens.json"},
+    {"id":"ag.gateway","file":"maps/ag.gateway.json"}
+  ],
+  "transitions":[
+    {"id":"aurora_to_threshold","fromMapId":"ag.valley","exitObjectId":"return_seam","toMapId":"nz.threshold","entryAnchorId":"from_valley","routeHint":"backToVelsDoor"},
+    {"id":"valley_to_gardens","fromMapId":"ag.valley","exitObjectId":"garden_descent","toMapId":"ag.trial_gardens","entryAnchorId":"from_valley","routeHint":"toThreeGardens","requiresStory":"openGardenIndex"},
+    {"id":"gardens_to_valley","fromMapId":"ag.trial_gardens","exitObjectId":"valley_climb","toMapId":"ag.valley","entryAnchorId":"from_gardens","routeHint":"backToKeeper"},
+    {"id":"gardens_to_gateway","fromMapId":"ag.trial_gardens","exitObjectId":"frame_path","toMapId":"ag.gateway","entryAnchorId":"from_gardens","routeHint":"toLoadedFrame","requiresStory":"answerGardenCircle"},
+    {"id":"gateway_to_gardens","fromMapId":"ag.gateway","exitObjectId":"garden_arch","toMapId":"ag.trial_gardens","entryAnchorId":"from_gateway","routeHint":"backToThreeBeds"},
+    {"id":"gateway_to_emerald","fromMapId":"ag.gateway","exitObjectId":"emerald_path","toMapId":"en.courtyard","entryAnchorId":"from_gateway","routeHint":"toEmeraldCourt","requiresStory":"crossSteadySill"}
+  ]
+}

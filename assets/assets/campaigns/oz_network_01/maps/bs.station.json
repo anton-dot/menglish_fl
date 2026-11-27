@@ -1,0 +1,37 @@
+{
+  "id":"bs.station",
+  "regionId":"bugspire",
+  "sceneId":"oz.bug_station.v2",
+  "entryPoints":[
+    {"id":"from_terrace","position":{"x":0,"z":16.5},"cameraYaw":0},
+    {"id":"by_tile","position":{"x":0,"z":14.1},"cameraYaw":0},
+    {"id":"by_drum","position":{"x":-6.9,"z":5.9},"cameraYaw":0},
+    {"id":"by_feed","position":{"x":6.8,"z":2},"cameraYaw":0},
+    {"id":"by_awning","position":{"x":4.35,"z":-5.4},"cameraYaw":0},
+    {"id":"by_bench","position":{"x":0.1,"z":-9.6},"cameraYaw":0},
+    {"id":"from_tunnel","position":{"x":-9.4,"z":-14.8},"cameraYaw":0},
+    {"id":"by_wire","position":{"x":-5.1,"z":-8.2},"cameraYaw":0},
+    {"id":"by_headers","position":{"x":-8.7,"z":-11.4},"cameraYaw":0}
+  ],
+  "objectIds":["terrace_steps","witness_tile","restart_drum","dry_feed","awning_rope","repair_bench","wire_receiver","signature_rack","tunnel_steps"],
+  "interactions":[
+    {"id":"return_terrace","objectId":"terrace_steps","kind":"travel"},
+    {"id":"reachTestFloor","objectId":"witness_tile","kind":"walk"},
+    {"id":"readRebootDrums","objectId":"restart_drum","kind":"talk"},
+    {"id":"coupleDryFeed","objectId":"dry_feed","kind":"activate"},
+    {"id":"raiseRepairAwning","objectId":"awning_rope","kind":"activate"},
+    {"id":"hearStationPromise","objectId":"repair_bench","kind":"talk"},
+    {"id":"hearUnsignedOrder","objectId":"wire_receiver","kind":"talk"},
+    {"id":"compareSenderSlips","objectId":"signature_rack","kind":"talk"},
+    {"id":"station_to_echo","objectId":"tunnel_steps","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"reachTestFloor","sourceId":"loc7/02-system-losing-integrity","objectId":"witness_tile","actId":"bug.reachTestFloor","saveKey":"bug:oz1.loc7.02:tile","requires":"chooseServiceWay","replayAt":"by_tile","action":"reachTestFloorAction","before":"reachTestFloor","after":"reachTestFloorAfter"},
+    {"id":"readRebootDrums","sourceId":"loc7/02-system-losing-integrity","scriptPack":"bugspire","objectId":"restart_drum","actId":"bug.readRebootDrums","saveKey":"bug:oz1.loc7.02:drum","requires":"reachTestFloor","replayAt":"by_drum","action":"readRebootDrumsAction","before":"readRebootDrums","after":"readRebootDrumsAfter"},
+    {"id":"coupleDryFeed","sourceId":"loc7/02-system-losing-integrity","objectId":"dry_feed","actId":"bug.coupleDryFeed","saveKey":"bug:oz1.loc7.02:feed","requires":"readRebootDrums","replayAt":"by_feed","action":"coupleDryFeedAction","before":"coupleDryFeed","after":"coupleDryFeedAfter"},
+    {"id":"raiseRepairAwning","sourceId":"loc7/02-system-losing-integrity","objectId":"awning_rope","actId":"bug.raiseRepairAwning","saveKey":"bug:oz1.loc7.02:awning","requires":"coupleDryFeed","replayAt":"by_awning","action":"raiseRepairAwningAction","before":"raiseRepairAwning","after":"raiseRepairAwningAfter"},
+    {"id":"hearStationPromise","sourceId":"loc7/02-system-losing-integrity","scriptPack":"bugspire","objectId":"repair_bench","actId":"bug.hearStationPromise","saveKey":"bug:oz1.loc7.02:bench","requires":"raiseRepairAwning","replayAt":"by_bench","action":"hearStationPromiseAction","before":"hearStationPromise","after":"hearStationPromiseAfter"},
+    {"id":"hearUnsignedOrder","sourceId":"loc7/03-false-messages","scriptPack":"bugspire","objectId":"wire_receiver","actId":"bug.hearUnsignedOrder","saveKey":"bug:oz1.loc7.03:wire","requires":"hearStationPromise","replayAt":"by_wire","action":"hearUnsignedOrderAction","before":"hearUnsignedOrder","after":"hearUnsignedOrderAfter"},
+    {"id":"compareSenderSlips","sourceId":"loc7/03-false-messages","scriptPack":"bugspire","objectId":"signature_rack","actId":"bug.compareSenderSlips","saveKey":"bug:oz1.loc7.03:headers","requires":"hearUnsignedOrder","replayAt":"by_headers","action":"compareSenderSlipsAction","before":"compareSenderSlips","after":"compareSenderSlipsAfter"}
+  ]
+}

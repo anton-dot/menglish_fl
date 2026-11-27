@@ -1,0 +1,18 @@
+{
+  "id":"tin_wood",
+  "maps":[{"id":"tw.forest","file":"maps/tw.forest.json"},{"id":"tw.gate","file":"maps/tw.gate.json"},{"id":"tw.command_yard","file":"maps/tw.command_yard.json"},{"id":"tw.root_cut","file":"maps/tw.root_cut.json"},{"id":"tw.workshop","file":"maps/tw.workshop.json"},{"id":"tw.relay","file":"maps/tw.relay.json"}],
+  "transitions":[
+    {"id":"forest_to_crossing","fromMapId":"tw.forest","exitObjectId":"crossing_return","toMapId":"mf.tin_crossing","entryAnchorId":"from_forest","routeHint":"backToCrossing"},
+    {"id":"forest_to_gate","fromMapId":"tw.forest","exitObjectId":"gate_path","toMapId":"tw.gate","entryAnchorId":"from_forest","requiresStory":"forestRhythm","routeHint":"toTinGate"},
+    {"id":"gate_to_forest","fromMapId":"tw.gate","exitObjectId":"forest_path","toMapId":"tw.forest","entryAnchorId":"from_gate","routeHint":"toForestLamps"},
+    {"id":"gate_to_yard","fromMapId":"tw.gate","exitObjectId":"shift_path","toMapId":"tw.command_yard","entryAnchorId":"from_gate","requiresStory":"crossTinGate","routeHint":"toCommandYard"},
+    {"id":"yard_to_gate","fromMapId":"tw.command_yard","exitObjectId":"gate_return","toMapId":"tw.gate","entryAnchorId":"from_yard","routeHint":"backToTinGate"},
+    {"id":"yard_to_cut","fromMapId":"tw.command_yard","exitObjectId":"root_path","toMapId":"tw.root_cut","entryAnchorId":"from_yard","requiresStory":"tyneQuestion","routeHint":"toRootCut"},
+    {"id":"cut_to_yard","fromMapId":"tw.root_cut","exitObjectId":"yard_return","toMapId":"tw.command_yard","entryAnchorId":"from_cut","routeHint":"backToYard"},
+    {"id":"cut_to_workshop","fromMapId":"tw.root_cut","exitObjectId":"gantry_path","toMapId":"tw.workshop","entryAnchorId":"from_cut","requiresStory":"rivetSafe","routeHint":"toWorkshop"},
+    {"id":"workshop_to_cut","fromMapId":"tw.workshop","exitObjectId":"cut_return","toMapId":"tw.root_cut","entryAnchorId":"from_workshop","routeHint":"backToCut"},
+    {"id":"workshop_to_relay","fromMapId":"tw.workshop","exitObjectId":"relay_path","toMapId":"tw.relay","entryAnchorId":"from_workshop","requiresStory":"lightShopBench","routeHint":"toRelay"},
+    {"id":"relay_to_workshop","fromMapId":"tw.relay","exitObjectId":"shop_return","toMapId":"tw.workshop","entryAnchorId":"from_relay","routeHint":"backToShop"},
+    {"id":"relay_to_glass","fromMapId":"tw.relay","exitObjectId":"glass_cutting","toMapId":"gl.entry_garden","entryAnchorId":"from_relay","requiresStory":"inviteTyne","routeHint":"toGlassGarden"}
+  ]
+}

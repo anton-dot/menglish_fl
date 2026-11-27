@@ -1,0 +1,14 @@
+{
+  "id":"S03","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],
+  "requiresStory":"freeEli","replayAt":"by_album",
+  "journalTitle":{"en":"Eli's photo album","ru":"Фотоальбом Эли"},
+  "objectives":[
+    {"id":"request","mapId":"mf.mist_grove","objectId":"album_eli","interactionId":"offer_album","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Ask Eli about the empty photo corners","ru":"Спросить Эли о пустом месте в альбоме"}},
+    {"id":"bag","mapId":"mf.mist_grove","objectId":"album_bag","interactionId":"read_bag_print","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Find the photo scrap by the forked tree","ru":"Найти фрагмент снимка у развилки дерева в роще"}},
+    {"id":"boat","mapId":"mf.clearing","objectId":"album_boat","interactionId":"read_boat_print","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Find the photo scrap at the reflection pool","ru":"Найти фрагмент снимка у пруда на поляне"}},
+    {"id":"bell","mapId":"mf.school","objectId":"album_bell","interactionId":"read_bell_print","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Find the photo scrap at the left school window","ru":"Найти фрагмент снимка у левого окна школы"}},
+    {"id":"show","mapId":"mf.mist_grove","objectId":"album_eli","interactionId":"show_scraps","event":"dialogueBeatCompleted","requires":["bag","boat","bell"],"journalTitle":{"en":"Show the three pieces to Eli in the grove","ru":"Показать Эли в роще все три фрагмента"}},
+    {"id":"mount","mapId":"yp.settlement","objectId":"memory_table","interactionId":"mount_album","event":"dialogueBeatCompleted","requires":["show"],"journalTitle":{"en":"Put the photo together at Pip's memory table","ru":"Сложить снимок на столе памяти у Пипа"}}
+  ],
+  "rewardItems":{},"completionFlags":["eli_album_on_table"]
+}

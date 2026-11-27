@@ -1,0 +1,36 @@
+{
+  "id":"ah.reading_house","regionId":"archive_heights","sceneId":"oz.reading_house.v2",
+  "entryPoints":[
+    {"id":"from_workshop","position":{"x":0,"z":14.4},"cameraYaw":0},
+    {"id":"from_records","position":{"x":6.35,"z":-11.8},"cameraYaw":2.9},
+    {"id":"by_basket","position":{"x":-1.6,"z":4},"cameraYaw":0},
+    {"id":"by_trestle","position":{"x":-4.4,"z":9.94},"cameraYaw":0},
+    {"id":"by_hoist","position":{"x":5.8,"z":6.65},"cameraYaw":0},
+    {"id":"by_chest","position":{"x":-6.45,"z":2.6},"cameraYaw":0},
+    {"id":"by_lamp_arm","position":{"x":4.6,"z":-3.2},"cameraYaw":0},
+    {"id":"by_cart","position":{"x":-4,"z":-4.8},"cameraYaw":0},
+    {"id":"by_reader","position":{"x":0.12,"z":-9.12},"cameraYaw":0}
+  ],
+  "objectIds":["loom_posts","roof_sawhorse","pulley_post","map_chest","lamp_arm","chair_cart","guest_mat","wax_arch","return_basket","ada_lampmark","nell_trackmark"],
+  "interactions":[
+    {"id":"to_records","objectId":"wax_arch","kind":"travel"},
+    {"id":"bookmarks_offer","objectId":"return_basket","kind":"talk"},
+    {"id":"bookmarks_lamp","objectId":"ada_lampmark","kind":"talk"},
+    {"id":"bookmarks_track","objectId":"nell_trackmark","kind":"talk"},
+    {"id":"exit_0","objectId":"loom_posts","kind":"travel"},
+    {"id":"planReadingPorch","objectId":"roof_sawhorse","kind":"talk"},
+    {"id":"liftReadingRoof","objectId":"pulley_post","kind":"activate"},
+    {"id":"shelveTrackBook","objectId":"map_chest","kind":"talk"},
+    {"id":"aimReadingLamp","objectId":"lamp_arm","kind":"activate"},
+    {"id":"placeReadingSeat","objectId":"chair_cart","kind":"talk"},
+    {"id":"readWithVisitor","objectId":"guest_mat","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"planReadingPorch","sourceId":"loc5/04-logic-restored","scriptPack":"archive_heights","objectId":"roof_sawhorse","actId":"archive.planReadingPorch","saveKey":"archive:oz1.loc5.04:plan","requires":"hearVelClear","replayAt":"by_trestle","action":"planReadingPorchAction","before":"planReadingPorchBefore","after":"planReadingPorchAfter"},
+    {"id":"liftReadingRoof","sourceId":"loc5/04-logic-restored","objectId":"pulley_post","actId":"archive.liftReadingRoof","saveKey":"archive:oz1.loc5.04:roof","requires":"planReadingPorch","replayAt":"by_hoist","action":"liftReadingRoofAction","before":"liftReadingRoofBefore","after":"liftReadingRoofAfter"},
+    {"id":"shelveTrackBook","sourceId":"loc5/04-logic-restored","scriptPack":"archive_heights","objectId":"map_chest","actId":"archive.shelveTrackBook","saveKey":"archive:oz1.loc5.04:book","requires":"liftReadingRoof","replayAt":"by_chest","action":"shelveTrackBookAction","before":"shelveTrackBookBefore","after":"shelveTrackBookAfter"},
+    {"id":"aimReadingLamp","sourceId":"loc5/04-logic-restored","objectId":"lamp_arm","actId":"archive.aimReadingLamp","saveKey":"archive:oz1.loc5.04:light","requires":"shelveTrackBook","replayAt":"by_lamp_arm","action":"aimReadingLampAction","before":"aimReadingLampBefore","after":"aimReadingLampAfter"},
+    {"id":"placeReadingSeat","sourceId":"loc5/04-logic-restored","scriptPack":"archive_heights","objectId":"chair_cart","actId":"archive.placeReadingSeat","saveKey":"archive:oz1.loc5.04:seat","requires":"aimReadingLamp","replayAt":"by_cart","action":"placeReadingSeatAction","before":"placeReadingSeatBefore","after":"placeReadingSeatAfter"},
+    {"id":"readWithVisitor","sourceId":"loc5/04-logic-restored","scriptPack":"archive_heights","objectId":"guest_mat","actId":"archive.readWithVisitor","saveKey":"archive:oz1.loc5.04:guest","requires":"placeReadingSeat","replayAt":"by_reader","action":"readWithVisitorAction","before":"readWithVisitorBefore","after":"readWithVisitorAfter"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id":"glass_lands",
+  "maps":[
+    {"id":"gl.entry_garden","file":"maps/gl.entry_garden.json"},
+    {"id":"gl.leon_pocket","file":"maps/gl.leon_pocket.json"},
+    {"id":"gl.mirrors","file":"maps/gl.mirrors.json"},
+    {"id":"gl.gallery","file":"maps/gl.gallery.json"},
+    {"id":"gl.crystal_exit","file":"maps/gl.crystal_exit.json"}
+  ],
+  "transitions":[
+    {"id":"glass_to_relay","fromMapId":"gl.entry_garden","exitObjectId":"relay_return","toMapId":"tw.relay","entryAnchorId":"from_glass","routeHint":"backToRelay"},
+    {"id":"garden_to_pocket","fromMapId":"gl.entry_garden","exitObjectId":"pocket_arch","toMapId":"gl.leon_pocket","entryAnchorId":"from_garden","requiresStory":"glassSecondTrail","routeHint":"toLeonPocket"},
+    {"id":"pocket_to_garden","fromMapId":"gl.leon_pocket","exitObjectId":"garden_return","toMapId":"gl.entry_garden","entryAnchorId":"from_pocket","routeHint":"backGlassGarden"},
+    {"id":"pocket_to_beds","fromMapId":"gl.leon_pocket","exitObjectId":"reed_trellis","toMapId":"gl.mirrors","entryAnchorId":"from_passage","requiresStory":"welcomeLeon","routeHint":"toMiraBeds"},
+    {"id":"beds_to_pocket","fromMapId":"gl.mirrors","exitObjectId":"return_trellis","toMapId":"gl.leon_pocket","entryAnchorId":"from_beds","routeHint":"backToPocket"},
+    {"id":"beds_to_gallery","fromMapId":"gl.mirrors","exitObjectId":"ochre_flags","toMapId":"gl.gallery","entryAnchorId":"from_beds","requiresStory":"shareLexisDoubt","routeHint":"toGallery"},
+    {"id":"gallery_to_beds","fromMapId":"gl.gallery","exitObjectId":"back_flags","toMapId":"gl.mirrors","entryAnchorId":"from_gallery","routeHint":"backToIrises"},
+    {"id":"gallery_to_crystal","fromMapId":"gl.gallery","exitObjectId":"split_ribbon","toMapId":"gl.crystal_exit","entryAnchorId":"from_gallery","requiresStory":"standWithLeon","routeHint":"toCrystalSpan"},
+    {"id":"crystal_to_gallery","fromMapId":"gl.crystal_exit","exitObjectId":"gallery_gate","toMapId":"gl.gallery","entryAnchorId":"from_crystal","routeHint":"backToGallery"},
+    {"id":"crystal_to_archive","fromMapId":"gl.crystal_exit","exitObjectId":"archive_arch","toMapId":"ah.courtyard","entryAnchorId":"from_glass","requiresStory":"nameArchiveTrail","routeHint":"toArchiveCourt"}
+  ]
+}

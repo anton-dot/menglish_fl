@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "lexemes": [
+    {"id": "letter", "word": "letter", "translations": {"en": "letter", "ru": "письмо", "vi": "lá thư", "hi": "पत्र", "de": "Brief", "zh": "信", "id": "surat", "pt": "carta", "fr": "lettre", "tr": "mektup", "th": "จดหมาย"}},
+    {"id": "bag", "word": "bag", "translations": {"en": "bag", "ru": "сумка", "vi": "túi", "hi": "थैला", "de": "Tasche", "zh": "包", "id": "tas", "pt": "bolsa", "fr": "sac", "tr": "çanta", "th": "กระเป๋า"}},
+    {"id": "open", "word": "open", "translations": {"en": "open", "ru": "открыть", "vi": "mở", "hi": "खोलना", "de": "öffnen", "zh": "打开", "id": "membuka", "pt": "abrir", "fr": "ouvrir", "tr": "açmak", "th": "เปิด"}},
+    {"id": "close", "word": "close", "translations": {"en": "close", "ru": "закрыть", "vi": "đóng", "hi": "बंद करना", "de": "schließen", "zh": "关闭", "id": "menutup", "pt": "fechar", "fr": "fermer", "tr": "kapatmak", "th": "ปิด"}}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id":"gl.crystal_exit","regionId":"glass_lands","sceneId":"oz.crystal_exit.v1",
+  "entryPoints":[
+    {"id":"from_gallery","position":{"x":0,"z":13.9},"cameraYaw":0},
+    {"id":"from_archive","position":{"x":2,"z":-12.9},"cameraYaw":2.4},
+    {"id":"by_crack","position":{"x":-0.8,"z":10.05},"cameraYaw":0},
+    {"id":"by_lens","position":{"x":-5.9,"z":4.95},"cameraYaw":0},
+    {"id":"by_brace","position":{"x":5.5,"z":0.95},"cameraYaw":0},
+    {"id":"before_span","position":{"x":0,"z":-2.7},"cameraYaw":0},
+    {"id":"by_trail","position":{"x":5.45,"z":-9.15},"cameraYaw":0}
+  ],
+  "objectIds":["gallery_gate","archive_arch","cracked_pane","low_lens","forked_brace","far_stripe","book_arch_stone"],
+  "interactions":[
+    {"id":"back","objectId":"gallery_gate","kind":"travel"},
+    {"id":"onwards","objectId":"archive_arch","kind":"travel"},
+    {"id":"hearGlassCrack","objectId":"cracked_pane","kind":"talk"},
+    {"id":"turnLowLens","objectId":"low_lens","kind":"activate"},
+    {"id":"braceGlassSpan","objectId":"forked_brace","kind":"talk"},
+    {"id":"walkGlassSpan","objectId":"far_stripe","kind":"walk"},
+    {"id":"nameArchiveTrail","objectId":"book_arch_stone","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"hearGlassCrack","sourceId":"loc4/08-glass-shatters","scriptPack":"glass_lands","objectId":"cracked_pane","actId":"glass.hearGlassCrack","saveKey":"glass:oz1.loc4.08:crack","requires":"standWithLeon","replayAt":"by_crack","action":"hearGlassCrackAction","before":"hearGlassCrackBefore","after":"hearGlassCrackAfter"},
+    {"id":"turnLowLens","sourceId":"loc4/08-glass-shatters","objectId":"low_lens","actId":"glass.turnLowLens","saveKey":"glass:oz1.loc4.08:lens","requires":"hearGlassCrack","replayAt":"by_lens","action":"turnLowLensAction","before":"turnLowLensBefore","after":"turnLowLensAfter"},
+    {"id":"braceGlassSpan","sourceId":"loc4/08-glass-shatters","scriptPack":"glass_lands","objectId":"forked_brace","actId":"glass.braceGlassSpan","saveKey":"glass:oz1.loc4.08:brace","requires":"turnLowLens","replayAt":"by_brace","action":"braceGlassSpanAction","before":"braceGlassSpanBefore","after":"braceGlassSpanAfter"},
+    {"id":"walkGlassSpan","sourceId":"loc4/08-glass-shatters","objectId":"far_stripe","actId":"glass.walkGlassSpan","saveKey":"glass:oz1.loc4.08:cross","requires":"braceGlassSpan","replayAt":"before_span","action":"walkGlassSpanAction","before":"walkGlassSpanBefore","after":"walkGlassSpanAfter"},
+    {"id":"nameArchiveTrail","sourceId":"loc4/08-glass-shatters","scriptPack":"glass_lands","objectId":"book_arch_stone","actId":"glass.nameArchiveTrail","saveKey":"glass:oz1.loc4.08:trail","requires":"walkGlassSpan","replayAt":"by_trail","action":"nameArchiveTrailAction","before":"nameArchiveTrailBefore","after":"nameArchiveTrailAfter"}
+  ]
+}

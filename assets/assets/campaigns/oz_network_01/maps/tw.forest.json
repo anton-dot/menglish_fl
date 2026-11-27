@@ -1,0 +1,17 @@
+{
+  "id":"tw.forest","regionId":"tin_wood","sceneId":"oz.tin_forest.v2",
+  "entryPoints":[
+    {"id":"from_crossing","position":{"x":0,"z":11.8},"cameraYaw":0},
+    {"id":"by_tiles","position":{"x":0,"z":0.1},"cameraYaw":0},
+    {"id":"from_gate","position":{"x":7.7,"z":-7.9},"cameraYaw":2.76}
+  ],
+  "objectIds":["crossing_return","lamp_tiles","gate_path"],
+  "interactions":[
+    {"id":"back","kind":"travel","objectId":"crossing_return"},
+    {"id":"inspect_tiles","kind":"inspect","objectId":"lamp_tiles"},
+    {"id":"follow_cable","kind":"travel","objectId":"gate_path"}
+  ],
+  "storyLinks":[
+    {"id":"forestRhythm","sourceId":"loc3/01-arrival-at-tin-wood","scriptPack":"tin_wood","objectId":"lamp_tiles","actId":"tin.forestRhythm","saveKey":"tin:oz1.loc3.01:rhythm","requires":"chooseTinWood","replayAt":"by_tiles","action":"watchTiles","before":"forestRhythm","after":"forestStill"}
+  ]
+}

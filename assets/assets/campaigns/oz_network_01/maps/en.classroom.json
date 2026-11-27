@@ -1,0 +1,34 @@
+{
+  "id":"en.classroom",
+  "regionId":"emerald_network",
+  "sceneId":"oz.last_classroom.v1",
+  "entryPoints":[
+    {"id":"wake_at_desk","position":{"x":0,"z":11.8},"cameraYaw":0},
+    {"id":"by_question","position":{"x":5.65,"z":4.14},"cameraYaw":0},
+    {"id":"by_keepsake","position":{"x":-6.45,"z":9.64},"cameraYaw":0},
+    {"id":"by_waking","position":{"x":-0.4,"z":10.13},"cameraYaw":0},
+    {"id":"by_slate","position":{"x":-5.21,"z":4.63},"cameraYaw":0},
+    {"id":"by_school","position":{"x":2.06,"z":0.19},"cameraYaw":0},
+    {"id":"by_page","position":{"x":-4.71,"z":-3.02},"cameraYaw":0},
+    {"id":"by_begin","position":{"x":1.27,"z":-7.59},"cameraYaw":0}
+  ],
+  "objectIds":["school_desk","lesson_slate","teacher_board","blank_exercise","teacher_window","question_seat","keepsake_tray","album_stand","class_book"],
+  "interactions":[
+    {"id":"hearClassroomHush","objectId":"school_desk","kind":"talk"},
+    {"id":"turnLessonSlate","objectId":"lesson_slate","kind":"activate"},
+    {"id":"askWhatWasReal","objectId":"teacher_board","kind":"talk"},
+    {"id":"openCleanPage","objectId":"blank_exercise","kind":"activate"},
+    {"id":"finishClass","objectId":"teacher_window","kind":"talk"},
+    {"id":"teacher_ask","objectId":"question_seat","kind":"talk"},
+    {"id":"chronicle_select","objectId":"keepsake_tray","kind":"talk"},
+    {"id":"chronicle_mount","objectId":"album_stand","kind":"talk"},
+    {"id":"read_chronicle","objectId":"class_book","kind":"inspect"}
+  ],
+  "storyLinks":[
+    {"id":"hearClassroomHush","sourceId":"loc10/05-wake-up","scriptPack":"emerald_network","objectId":"school_desk","actId":"emerald.hearClassroomHush","saveKey":"emerald:oz1.loc10.05:waking","requires":"watchLeonLeap","replayAt":"by_waking","action":"hearClassroomHushAction","before":"hearClassroomHush","after":"hearClassroomHushAfter"},
+    {"id":"turnLessonSlate","sourceId":"loc10/05-wake-up","objectId":"lesson_slate","actId":"emerald.turnLessonSlate","saveKey":"emerald:oz1.loc10.05:slate","requires":"hearClassroomHush","replayAt":"by_slate","action":"turnLessonSlateAction","before":"turnLessonSlate","after":"turnLessonSlateAfter"},
+    {"id":"askWhatWasReal","sourceId":"loc10/05-wake-up","scriptPack":"emerald_network","objectId":"teacher_board","actId":"emerald.askWhatWasReal","saveKey":"emerald:oz1.loc10.05:school","requires":"turnLessonSlate","replayAt":"by_school","action":"askWhatWasRealAction","before":"askWhatWasReal","after":"askWhatWasRealAfter"},
+    {"id":"openCleanPage","sourceId":"loc10/06-the-teachers-smile","objectId":"blank_exercise","actId":"emerald.openCleanPage","saveKey":"emerald:oz1.loc10.06:page","requires":"askWhatWasReal","replayAt":"by_page","action":"openCleanPageAction","before":"openCleanPage","after":"openCleanPageAfter"},
+    {"id":"finishClass","sourceId":"loc10/06-the-teachers-smile","scriptPack":"emerald_network","objectId":"teacher_window","actId":"emerald.finishClass","saveKey":"emerald:oz1.loc10.06:begin","requires":"openCleanPage","replayAt":"by_begin","action":"finishClassAction","before":"finishClass","after":"finishClassAfter"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id":"ah.route_terrace","regionId":"archive_heights","sceneId":"oz.archive_departure.v1",
+  "entryPoints":[
+    {"id":"from_stacks","position":{"x":0,"z":14},"cameraYaw":0},
+    {"id":"from_labyrinth","position":{"x":0,"z":-12.9},"cameraYaw":3.141592653589793},
+    {"id":"by_trace","position":{"x":-4.7,"z":9.67},"cameraYaw":0},
+    {"id":"by_spool","position":{"x":4.9,"z":5.77},"cameraYaw":0},
+    {"id":"by_peg","position":{"x":-5.6,"z":-0.28},"cameraYaw":0},
+    {"id":"by_bench","position":{"x":4.7,"z":-4.53},"cameraYaw":0},
+    {"id":"by_hook","position":{"x":-3.8,"z":-9.53},"cameraYaw":0}
+  ],
+  "objectIds":["stack_stair","trace_board","route_spool","coat_peg","bench_of_four","ada_hook","labyrinth_stair"],
+  "interactions":[
+    {"id":"to_records","objectId":"stack_stair","kind":"travel"},
+    {"id":"layRouteVellum","objectId":"trace_board","kind":"activate"},
+    {"id":"readVelTracing","objectId":"route_spool","kind":"talk"},
+    {"id":"hearVelDoubt","objectId":"coat_peg","kind":"talk"},
+    {"id":"walkBesideVel","objectId":"bench_of_four","kind":"talk"},
+    {"id":"entrustArchive","objectId":"ada_hook","kind":"talk"},
+    {"id":"to_labyrinth","objectId":"labyrinth_stair","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"layRouteVellum","sourceId":"loc5/07-we-move-forward","objectId":"trace_board","actId":"archive.layRouteVellum","saveKey":"archive:oz1.loc5.07:trace","requires":"nameLabyrinth","replayAt":"by_trace","action":"layRouteVellumAction","before":"layRouteVellum","after":"layRouteVellumAfter"},
+    {"id":"readVelTracing","sourceId":"loc5/07-we-move-forward","scriptPack":"archive_heights","objectId":"route_spool","actId":"archive.readVelTracing","saveKey":"archive:oz1.loc5.07:spool","requires":"layRouteVellum","replayAt":"by_spool","action":"readVelTracingAction","before":"readVelTracing","after":"readVelTracingAfter"},
+    {"id":"hearVelDoubt","sourceId":"loc5/07-we-move-forward","scriptPack":"archive_heights","objectId":"coat_peg","actId":"archive.hearVelDoubt","saveKey":"archive:oz1.loc5.07:peg","requires":"readVelTracing","replayAt":"by_peg","action":"hearVelDoubtAction","before":"hearVelDoubt","after":"hearVelDoubtAfter"},
+    {"id":"walkBesideVel","sourceId":"loc5/07-we-move-forward","scriptPack":"archive_heights","objectId":"bench_of_four","actId":"archive.walkBesideVel","saveKey":"archive:oz1.loc5.07:bench","requires":"hearVelDoubt","replayAt":"by_bench","action":"walkBesideVelAction","before":"walkBesideVel","after":"walkBesideVelAfter"},
+    {"id":"entrustArchive","sourceId":"loc5/07-we-move-forward","scriptPack":"archive_heights","objectId":"ada_hook","actId":"archive.entrustArchive","saveKey":"archive:oz1.loc5.07:hook","requires":"walkBesideVel","replayAt":"by_hook","action":"entrustArchiveAction","before":"entrustArchive","after":"entrustArchiveAfter"}
+  ]
+}

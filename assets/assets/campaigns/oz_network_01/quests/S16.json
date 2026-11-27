@@ -1,0 +1,18 @@
+{
+  "id":"S16",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":[
+    "Q01.05"
+  ],
+  "requiresStory":"hearTeamAtScreen",
+  "replayAt":"by_note",
+  "journalTitle":{"en":"One more conversation","ru":"Ещё один разговор"},
+  "objectives":[
+    {"id":"keep","mapId":"nz.threshold","objectId":"archive_reed","interactionId":"velnote_keep","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Keep Vel’s note about the archive shelf","ru":"Сохранить слова Вела об архивной полке"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":[
+    "vel_archive_note_kept"
+  ]
+}

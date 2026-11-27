@@ -1,0 +1,10 @@
+{
+  "id":"S07","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"meetGlassMira","replayAt":"by_tray",
+  "journalTitle":{"en":"A leaf without a twin","ru":"Лист без двойника"},
+  "objectives":[
+    {"id":"request","mapId":"gl.mirrors","objectId":"seed_tray","interactionId":"cut_request","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Ask about the empty pot on the seed tray","ru":"Спросить о пустом горшочке на лотке"}},
+    {"id":"find","mapId":"gl.mirrors","objectId":"matte_leaf","interactionId":"cut_find","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Find a matte leaf with a forked tip on the side path","ru":"Найти на боковой тропе матовый лист с раздвоенным кончиком"}},
+    {"id":"plant","mapId":"gl.mirrors","objectId":"seed_tray","interactionId":"cut_plant","event":"dialogueBeatCompleted","requires":["find"],"journalTitle":{"en":"Pot the cutting with Mira for your doorstep","ru":"Вместе с Мирой посадить черенок для домашнего крыльца"}}
+  ],
+  "rewardItems":{},"completionFlags":["glass_planter_home"]
+}

@@ -1,0 +1,9 @@
+{
+  "id":"S12","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"hearCoreSilence","replayAt":"by_alcove",
+  "journalTitle":{"en":"A map with no right answer","ru":"Карта без правильного ответа"},
+  "objectives":[
+    {"id":"ask","mapId":"la.core_garden","objectId":"paper_alcove","interactionId":"sketch_ask","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Visit the paper alcove west of the pool","ru":"Найти бумажную беседку к западу от пруда"}},
+    {"id":"draw","mapId":"la.core_garden","objectId":"map_easel","interactionId":"sketch_draw","event":"dialogueBeatCompleted","requires":["ask"],"journalTitle":{"en":"Draw a map and say what it is for","ru":"Нарисовать карту и объяснить свой выбор"}}
+  ],
+  "rewardItems":{},"completionFlags":["labyrinth_sketch_kept"]
+}

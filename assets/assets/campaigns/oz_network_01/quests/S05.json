@@ -1,0 +1,10 @@
+{
+  "id":"S05","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"lightShopBench","replayAt":"by_fireflies",
+  "journalTitle":{"en":"A bridge for fireflies","ru":"Мост для светлячков"},
+  "objectives":[
+    {"id":"request","mapId":"tw.relay","objectId":"firefly_call","interactionId":"hear_rivet","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Answer Rivet at the firefly garden","ru":"Ответить Ривету у сада светлячков"}},
+    {"id":"span","mapId":"tw.relay","objectId":"bridge_rack","interactionId":"lower_boards","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Lower the long boards across the stream","ru":"Положить длинные доски поперёк ручья"}},
+    {"id":"light","mapId":"tw.relay","objectId":"garden_light","interactionId":"light_wick","event":"dialogueBeatCompleted","requires":["span"],"journalTitle":{"en":"Cross the new bridge and light the garden lantern","ru":"Перейти по новому мосту и зажечь садовый фонарь"}}
+  ],
+  "rewardItems":{},"completionFlags":["firefly_garden_lit"]
+}

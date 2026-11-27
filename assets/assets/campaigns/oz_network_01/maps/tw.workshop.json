@@ -1,0 +1,35 @@
+{
+  "id":"tw.workshop","regionId":"tin_wood","sceneId":"oz.workshop.v2",
+  "entryPoints":[
+    {"id":"from_cut","position":{"x":0,"z":13.6},"cameraYaw":-0.28},
+    {"id":"from_relay","position":{"x":8.6,"z":-7.7},"cameraYaw":-0.88},
+    {"id":"by_desk","position":{"x":-4.8,"z":8.8},"cameraYaw":0},
+    {"id":"by_board","position":{"x":1.4,"z":7.2},"cameraYaw":0},
+    {"id":"by_jack","position":{"x":6.9,"z":6.6},"cameraYaw":0},
+    {"id":"by_box","position":{"x":-6.6,"z":1.2},"cameraYaw":0},
+    {"id":"by_jig","position":{"x":-3.5,"z":-3.3},"cameraYaw":0.28},
+    {"id":"by_hoist","position":{"x":6.0,"z":-2.1},"cameraYaw":-0.42},
+    {"id":"by_lamp","position":{"x":0,"z":-5.2},"cameraYaw":0}
+  ],
+  "objectIds":["cut_return","order_desk","line_board","return_jack","parts_chest","post_jig","roof_hoist","bench_lamp","relay_path"],
+  "interactions":[
+    {"id":"return_to_cut","objectId":"cut_return","kind":"travel"},
+    {"id":"enter_relay","objectId":"relay_path","kind":"travel"},
+    {"id":"ask_keeper","objectId":"order_desk","kind":"talk"},
+    {"id":"trace_line","objectId":"line_board","kind":"inspect"},
+    {"id":"patch_buzz","objectId":"return_jack","kind":"activate"},
+    {"id":"unpack","objectId":"parts_chest","kind":"talk"},
+    {"id":"lift_posts","objectId":"post_jig","kind":"talk"},
+    {"id":"land_roof","objectId":"roof_hoist","kind":"talk"},
+    {"id":"turn_on_light","objectId":"bench_lamp","kind":"activate"}
+  ],
+  "storyLinks":[
+    {"id":"shopOrder","sourceId":"loc3/07-whats-the-rule","scriptPack":"tin_wood","objectId":"order_desk","actId":"tin.shopOrder","saveKey":"tin:oz1.loc3.07:order","requires":"rivetSafe","replayAt":"by_desk","action":"readOrder","before":"deskSilent","after":"crewNamed"},
+    {"id":"traceReturn","sourceId":"loc3/07-whats-the-rule","scriptPack":"tin_wood","objectId":"line_board","actId":"tin.traceReturn","saveKey":"tin:oz1.loc3.07:line","requires":"shopOrder","replayAt":"by_board","action":"traceCable","before":"deskSilent","after":"lineTraced"},
+    {"id":"patchBuzz","sourceId":"loc3/07-whats-the-rule","objectId":"return_jack","actId":"tin.patchBuzz","saveKey":"tin:oz1.loc3.07:patch","requires":"traceReturn","replayAt":"by_jack","action":"connectJack","before":"jackWaiting","after":"lineLive"},
+    {"id":"openShopChest","sourceId":"loc3/08-robot-sequence","scriptPack":"tin_wood","objectId":"parts_chest","actId":"tin.openShopChest","saveKey":"tin:oz1.loc3.08:chest","requires":"patchBuzz","replayAt":"by_box","action":"askOpen","before":"chestLatched","after":"chestOpen"},
+    {"id":"standShopPosts","sourceId":"loc3/08-robot-sequence","scriptPack":"tin_wood","objectId":"post_jig","actId":"tin.standShopPosts","saveKey":"tin:oz1.loc3.08:posts","requires":"openShopChest","replayAt":"by_jig","action":"guideLifter","before":"jigEmpty","after":"postsUp"},
+    {"id":"seatShopRoof","sourceId":"loc3/08-robot-sequence","scriptPack":"tin_wood","objectId":"roof_hoist","actId":"tin.seatShopRoof","saveKey":"tin:oz1.loc3.08:roof","requires":"standShopPosts","replayAt":"by_hoist","action":"guideHoist","before":"roofWaiting","after":"roofDown"},
+    {"id":"lightShopBench","sourceId":"loc3/08-robot-sequence","objectId":"bench_lamp","actId":"tin.lightShopBench","saveKey":"tin:oz1.loc3.08:light","requires":"seatShopRoof","replayAt":"by_lamp","action":"switchBenchOn","before":"lampCold","after":"shopReady"}
+  ]
+}

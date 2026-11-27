@@ -1,0 +1,15 @@
+{
+  "id":"S17",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":["Q01.05"],
+  "requiresStory":"answerGardenCircle",
+  "replayAt":"by_letters",
+  "journalTitle":{"en":"Letters to the people who helped","ru":"Письма тем, кто помог"},
+  "objectives":[
+    {"id":"pip","mapId":"ag.trial_gardens","objectId":"roof_post","interactionId":"letters_pip","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Write to Pip about the shelter","ru":"Написать Пипу об убежище"}},
+    {"id":"patch","mapId":"ag.trial_gardens","objectId":"hinge_post","interactionId":"letters_patch","event":"dialogueBeatCompleted","requires":["pip"],"journalTitle":{"en":"Write to Patch about his bridge","ru":"Написать Патчу о мосте"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":["aurora_letters_posted"]
+}

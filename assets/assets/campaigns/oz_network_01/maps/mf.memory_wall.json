@@ -1,0 +1,26 @@
+{
+  "id":"mf.memory_wall","regionId":"memory_field","sceneId":"oz.memory_wall.v2",
+  "entryPoints":[
+    {"id":"from_school","position":{"x":0,"z":14},"cameraYaw":-0.38},
+    {"id":"by_class","position":{"x":-7,"z":9.8},"cameraYaw":0},
+    {"id":"by_pocket","position":{"x":0,"z":5.5},"cameraYaw":0},
+    {"id":"by_note","position":{"x":7,"z":0.6},"cameraYaw":0},
+    {"id":"before_light","position":{"x":0,"z":-3.6},"cameraYaw":0},
+    {"id":"from_terrace","position":{"x":-1,"z":-12.7},"cameraYaw":3.14}
+  ],
+  "objectIds":["school_path","chalk_slate","pocket_stone","photo_frame","far_threshold","terrace_path"],
+  "interactions":[
+    {"id":"return_school","objectId":"school_path","kind":"travel"},
+    {"id":"hear_lesson","objectId":"chalk_slate","kind":"talk"},
+    {"id":"read_shadow","objectId":"pocket_stone","kind":"inspect"},
+    {"id":"read_note","objectId":"photo_frame","kind":"inspect"},
+    {"id":"walk_through","objectId":"far_threshold","kind":"walk"},
+    {"id":"follow_mist","objectId":"terrace_path","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"wallClass","sourceId":"loc2/09-memory-test","scriptPack":"memory_field","objectId":"chalk_slate","actId":"memory.wallClass","saveKey":"memory:oz1.loc2.09:class","requires":"pocketMonster","replayAt":"by_class","action":"hearWallLesson","before":"wallQuiet","after":"classLit"},
+    {"id":"wallPocket","sourceId":"loc2/09-memory-test","scriptPack":"memory_field","objectId":"pocket_stone","actId":"memory.wallPocket","saveKey":"memory:oz1.loc2.09:pocket","requires":"wallClass","replayAt":"by_pocket","action":"traceShadow","before":"wallQuiet","after":"pocketLit"},
+    {"id":"wallPhoto","sourceId":"loc2/09-memory-test","scriptPack":"memory_field","objectId":"photo_frame","actId":"memory.wallPhoto","saveKey":"memory:oz1.loc2.09:note","requires":"wallPocket","replayAt":"by_note","action":"readWallNote","before":"wallQuiet","after":"wallOpened"},
+    {"id":"crossMemoryWall","sourceId":"loc2/09-memory-test","objectId":"far_threshold","actId":"memory.crossMemoryWall","saveKey":"memory:oz1.loc2.09:crossed","requires":"wallPhoto","replayAt":"before_light","action":"crossMemoryWall","before":"wallQuiet","after":"wallBeyond"}
+  ]
+}

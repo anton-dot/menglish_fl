@@ -1,0 +1,22 @@
+{
+  "id":"archive_heights",
+  "maps":[
+    {"id":"ah.courtyard","file":"maps/ah.courtyard.json"},
+    {"id":"ah.memory_workshop","file":"maps/ah.memory_workshop.json"},
+    {"id":"ah.reading_house","file":"maps/ah.reading_house.json"},
+    {"id":"ah.stacks","file":"maps/ah.stacks.json"},
+    {"id":"ah.route_terrace","file":"maps/ah.route_terrace.json"}
+  ],
+  "transitions":[
+    {"id":"archive_to_crystal","fromMapId":"ah.courtyard","exitObjectId":"glass_stair","toMapId":"gl.crystal_exit","entryAnchorId":"from_archive","routeHint":"backToCrystal"},
+    {"id":"court_to_workshop","fromMapId":"ah.courtyard","exitObjectId":"spindle_arch","toMapId":"ah.memory_workshop","entryAnchorId":"from_court","requiresStory":"meetArchivistVel","routeHint":"toMemoryWorkshop"},
+    {"id":"workshop_to_court","fromMapId":"ah.memory_workshop","exitObjectId":"court_spindle","toMapId":"ah.courtyard","entryAnchorId":"from_workshop","routeHint":"backToIndex"},
+    {"id":"workshop_to_reading","fromMapId":"ah.memory_workshop","exitObjectId":"blue_awning","toMapId":"ah.reading_house","entryAnchorId":"from_workshop","requiresStory":"hearVelClear","routeHint":"toReadingHouse"},
+    {"id":"reading_to_workshop","fromMapId":"ah.reading_house","exitObjectId":"loom_posts","toMapId":"ah.memory_workshop","entryAnchorId":"from_house","routeHint":"backToMemoryWorkshop"},
+    {"id":"porch_to_records","fromMapId":"ah.reading_house","exitObjectId":"wax_arch","toMapId":"ah.stacks","entryAnchorId":"from_porch","requiresStory":"readWithVisitor","routeHint":"toRecordRoom"},
+    {"id":"records_to_porch","fromMapId":"ah.stacks","exitObjectId":"porch_seal","toMapId":"ah.reading_house","entryAnchorId":"from_records","routeHint":"backToPorch"},
+    {"id":"records_to_terrace","fromMapId":"ah.stacks","exitObjectId":"terrace_stair","toMapId":"ah.route_terrace","entryAnchorId":"from_stacks","requiresStory":"nameLabyrinth","routeHint":"toRouteTerrace"},
+    {"id":"terrace_to_records","fromMapId":"ah.route_terrace","exitObjectId":"stack_stair","toMapId":"ah.stacks","entryAnchorId":"from_terrace","routeHint":"backToStacks"},
+    {"id":"terrace_to_labyrinth","fromMapId":"ah.route_terrace","exitObjectId":"labyrinth_stair","toMapId":"la.entry","entryAnchorId":"from_archive","requiresStory":"entrustArchive","routeHint":"toLabyrinthEntry"}
+  ]
+}

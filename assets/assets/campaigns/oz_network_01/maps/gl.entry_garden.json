@@ -1,0 +1,30 @@
+{
+  "id":"gl.entry_garden",
+  "regionId":"glass_lands",
+  "sceneId":"oz.glass_garden.v2",
+  "entryPoints":[
+    {"id":"from_relay","position":{"x":0,"z":15.2},"cameraYaw":0},
+    {"id":"from_pocket","position":{"x":9.4,"z":-10.3},"cameraYaw":-1.0},
+    {"id":"by_chime","position":{"x":0,"z":12.3},"cameraYaw":0},
+    {"id":"by_trail","position":{"x":-6.1,"z":5.85},"cameraYaw":0},
+    {"id":"by_voice","position":{"x":0,"z":-1},"cameraYaw":0},
+    {"id":"by_leaf","position":{"x":6.5,"z":-7.5},"cameraYaw":0}
+  ],
+  "objectIds":["relay_return","threshold_chime","marked_trail","voice_plate","broken_leaf","painted_trail","whole_leaf","pocket_arch"],
+  "interactions":[
+    {"id":"to_relay","objectId":"relay_return","kind":"travel"},
+    {"id":"enter_pocket","objectId":"pocket_arch","kind":"travel"},
+    {"id":"chime","objectId":"threshold_chime","kind":"talk"},
+    {"id":"trail","objectId":"marked_trail","kind":"activate"},
+    {"id":"voice","objectId":"voice_plate","kind":"talk"},
+    {"id":"leaf","objectId":"broken_leaf","kind":"talk"},
+    {"id":"look_painted_trail","objectId":"painted_trail","kind":"inspect"},
+    {"id":"look_whole_leaf","objectId":"whole_leaf","kind":"inspect"}
+  ],
+  "storyLinks":[
+    {"id":"glassArrival","sourceId":"loc4/01-entering-glass-lands","scriptPack":"glass_lands","objectId":"threshold_chime","actId":"glass.glassArrival","saveKey":"glass:oz1.loc4.01:chime","requires":"inviteTyne","replayAt":"by_chime","action":"speakAtChime","before":"chimeStill","after":"echoNoted"},
+    {"id":"glassFirstTrail","sourceId":"loc4/01-entering-glass-lands","objectId":"marked_trail","actId":"glass.glassFirstTrail","saveKey":"glass:oz1.loc4.01:trail","requires":"glassArrival","replayAt":"by_trail","action":"testTrail","before":"firstForkWait","after":"realTrail"},
+    {"id":"glassVoice","sourceId":"loc4/02-the-mirror-speaks","scriptPack":"glass_lands","objectId":"voice_plate","actId":"glass.glassVoice","saveKey":"glass:oz1.loc4.02:voice","requires":"glassFirstTrail","replayAt":"by_voice","action":"listenGlass","before":"mirrorStill","after":"echoHeard"},
+    {"id":"glassSecondTrail","sourceId":"loc4/02-the-mirror-speaks","scriptPack":"glass_lands","objectId":"broken_leaf","actId":"glass.glassSecondTrail","saveKey":"glass:oz1.loc4.02:leaf","requires":"glassVoice","replayAt":"by_leaf","action":"testLeaf","before":"leafWait","after":"gardenClear"}
+  ]
+}

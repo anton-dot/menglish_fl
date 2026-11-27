@@ -1,0 +1,20 @@
+{
+  "id":"S15",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":[
+    "Q01.05"
+  ],
+  "requiresStory":"wakeReplyCradle",
+  "replayAt":"by_stars",
+  "journalTitle":{"en":"A traveller’s constellation","ru":"Созвездие путника"},
+  "objectives":[
+    {"id":"offer","mapId":"nz.memory_islands","objectId":"star_plate","interactionId":"stars_offer","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Read the lamp maker’s pattern","ru":"Рассмотреть узор фонарщика"}},
+    {"id":"order","mapId":"nz.memory_islands","objectId":"star_loom","interactionId":"stars_order","event":"dialogueBeatCompleted","requires":["offer"],"journalTitle":{"en":"Thread the three memories in travel order","ru":"Нанизать знаки по порядку путешествия"}},
+    {"id":"raise","mapId":"nz.memory_islands","objectId":"star_tackle","interactionId":"stars_raise","event":"dialogueBeatCompleted","requires":["order"],"journalTitle":{"en":"Lift the constellation above the water","ru":"Поднять созвездие над водой"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":[
+    "memory_constellation_raised"
+  ]
+}

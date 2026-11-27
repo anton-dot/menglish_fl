@@ -1,0 +1,20 @@
+{
+  "id":"mf.mist_terrace","regionId":"memory_field","sceneId":"oz.mist_terrace.v2",
+  "entryPoints":[
+    {"id":"from_wall","position":{"x":0,"z":10.7},"cameraYaw":-0.22},
+    {"id":"by_lookout","position":{"x":-3.7,"z":3.3},"cameraYaw":-0.08},
+    {"id":"by_reeds","position":{"x":5.5,"z":0.1},"cameraYaw":-0.22},
+    {"id":"from_crossing","position":{"x":8.1,"z":2.0},"cameraYaw":-1.4}
+  ],
+  "objectIds":["wall_path","mist_lookout","silver_reeds","copper_posts"],
+  "interactions":[
+    {"id":"return_wall","objectId":"wall_path","kind":"travel"},
+    {"id":"describe_stranger","objectId":"mist_lookout","kind":"inspect"},
+    {"id":"listen_to_fragment","objectId":"silver_reeds","kind":"talk"},
+    {"id":"to_crossing","objectId":"copper_posts","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"mistStranger","sourceId":"loc2/10-fading-vision","scriptPack":"memory_field","objectId":"mist_lookout","actId":"memory.mistStranger","saveKey":"memory:oz1.loc2.10:figure","requires":"crossMemoryWall","replayAt":"by_lookout","action":"watchMist","before":"terraceQuiet","after":"lastRipple"},
+    {"id":"mistSignal","sourceId":"loc2/10-fading-vision","scriptPack":"memory_field","objectId":"silver_reeds","actId":"memory.mistSignal","saveKey":"memory:oz1.loc2.10:signal","requires":"mistStranger","replayAt":"by_reeds","action":"hearFragment","before":"terraceQuiet","after":"mistClear"}
+  ]
+}

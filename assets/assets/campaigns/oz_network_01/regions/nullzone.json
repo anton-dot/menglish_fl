@@ -1,0 +1,16 @@
+{
+  "id":"nullzone",
+  "maps":[
+    {"id":"nz.silent_shore","file":"maps/nz.silent_shore.json"},
+    {"id":"nz.memory_islands","file":"maps/nz.memory_islands.json"},
+    {"id":"nz.threshold","file":"maps/nz.threshold.json"}
+  ],
+  "transitions":[
+    {"id":"shore_to_rift","fromMapId":"nz.silent_shore","exitObjectId":"return_arch","toMapId":"bs.rift","entryAnchorId":"from_shore","routeHint":"backToSplit"},
+    {"id":"shore_to_islands","fromMapId":"nz.silent_shore","exitObjectId":"tidal_steps","toMapId":"nz.memory_islands","entryAnchorId":"from_shore","routeHint":"toMemoryIslands","requiresStory":"readShoreBearing"},
+    {"id":"islands_to_shore","fromMapId":"nz.memory_islands","exitObjectId":"shore_steps","toMapId":"nz.silent_shore","entryAnchorId":"from_islands","routeHint":"backToShore"},
+    {"id":"islands_to_shelter","fromMapId":"nz.memory_islands","exitObjectId":"shelter_bank","toMapId":"nz.threshold","entryAnchorId":"from_islands","routeHint":"toQuietShelter","requiresStory":"wakeReplyCradle"},
+    {"id":"shelter_to_islands","fromMapId":"nz.threshold","exitObjectId":"island_ford","toMapId":"nz.memory_islands","entryAnchorId":"from_shelter","routeHint":"backToCradle"},
+    {"id":"threshold_to_aurora","fromMapId":"nz.threshold","exitObjectId":"quiet_door","toMapId":"ag.valley","entryAnchorId":"from_threshold","routeHint":"toAuroraValley","requiresStory":"sayFarewellAtDoor"}
+  ]
+}

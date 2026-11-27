@@ -1,0 +1,37 @@
+{
+  "id":"nz.silent_shore",
+  "regionId":"nullzone",
+  "sceneId":"oz.silent_shore.v2",
+  "entryPoints":[
+    {"id":"from_rift","position":{"x":0,"z":14.4},"cameraYaw":0},
+    {"id":"by_reed","position":{"x":-3,"z":11.5},"cameraYaw":0},
+    {"id":"by_dial","position":{"x":-6.7,"z":5.2},"cameraYaw":0},
+    {"id":"by_visitor","position":{"x":1.7,"z":-1.15},"cameraYaw":0},
+    {"id":"by_tracks","position":{"x":7.1,"z":-5.55},"cameraYaw":0},
+    {"id":"by_listen","position":{"x":2.4,"z":-10.05},"cameraYaw":0},
+    {"id":"by_anchor","position":{"x":-4.65,"z":-12.1},"cameraYaw":0},
+    {"id":"by_sketch","position":{"x":-7.4,"z":-3.3},"cameraYaw":0},
+    {"id":"from_islands","position":{"x":-5.6,"z":-16},"cameraYaw":3.141592653589793}
+  ],
+  "objectIds":["return_arch","bent_reed","blank_dial","tidal_hollow","uncut_tracks","still_pool","notched_stone","shore_slate","tidal_steps"],
+  "interactions":[
+    {"id":"return_through_cut","objectId":"return_arch","kind":"travel"},
+    {"id":"findBentReed","objectId":"bent_reed","kind":"walk"},
+    {"id":"tryLastSignal","objectId":"blank_dial","kind":"talk"},
+    {"id":"hearVoidOnShore","objectId":"tidal_hollow","kind":"talk"},
+    {"id":"readUncutTracks","objectId":"uncut_tracks","kind":"activate"},
+    {"id":"listenBetweenRules","objectId":"still_pool","kind":"talk"},
+    {"id":"setShoreAnchor","objectId":"notched_stone","kind":"activate"},
+    {"id":"readShoreBearing","objectId":"shore_slate","kind":"activate"},
+    {"id":"ford_to_islands","objectId":"tidal_steps","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"findBentReed","sourceId":"loc8/01-arrival-in-nullzone","objectId":"bent_reed","actId":"shore.findBentReed","saveKey":"shore:oz1.loc8.01:reed","requires":"soundFarLip","replayAt":"by_reed","action":"findBentReedAction","before":"findBentReed","after":"findBentReedAfter"},
+    {"id":"tryLastSignal","sourceId":"loc8/01-arrival-in-nullzone","scriptPack":"nullzone","objectId":"blank_dial","actId":"shore.tryLastSignal","saveKey":"shore:oz1.loc8.01:dial","requires":"findBentReed","replayAt":"by_dial","action":"tryLastSignalAction","before":"tryLastSignal","after":"tryLastSignalAfter"},
+    {"id":"hearVoidOnShore","sourceId":"loc8/01-arrival-in-nullzone","scriptPack":"nullzone","objectId":"tidal_hollow","actId":"shore.hearVoidOnShore","saveKey":"shore:oz1.loc8.01:visitor","requires":"tryLastSignal","replayAt":"by_visitor","action":"hearVoidOnShoreAction","before":"hearVoidOnShore","after":"hearVoidOnShoreAfter"},
+    {"id":"readUncutTracks","sourceId":"loc8/02-accusation-from-void","objectId":"uncut_tracks","actId":"shore.readUncutTracks","saveKey":"shore:oz1.loc8.02:tracks","requires":"hearVoidOnShore","replayAt":"by_tracks","action":"readUncutTracksAction","before":"readUncutTracks","after":"readUncutTracksAfter"},
+    {"id":"listenBetweenRules","sourceId":"loc8/02-accusation-from-void","scriptPack":"nullzone","objectId":"still_pool","actId":"shore.listenBetweenRules","saveKey":"shore:oz1.loc8.02:listen","requires":"readUncutTracks","replayAt":"by_listen","action":"listenBetweenRulesAction","before":"listenBetweenRules","after":"listenBetweenRulesAfter"},
+    {"id":"setShoreAnchor","sourceId":"loc8/02-accusation-from-void","objectId":"notched_stone","actId":"shore.setShoreAnchor","saveKey":"shore:oz1.loc8.02:anchor","requires":"listenBetweenRules","replayAt":"by_anchor","action":"setShoreAnchorAction","before":"setShoreAnchor","after":"setShoreAnchorAfter"},
+    {"id":"readShoreBearing","sourceId":"loc8/02-accusation-from-void","objectId":"shore_slate","actId":"shore.readShoreBearing","saveKey":"shore:oz1.loc8.02:sketch","requires":"setShoreAnchor","replayAt":"by_sketch","action":"readShoreBearingAction","before":"readShoreBearing","after":"readShoreBearingAfter"}
+  ]
+}

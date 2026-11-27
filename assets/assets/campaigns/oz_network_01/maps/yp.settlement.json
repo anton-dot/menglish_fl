@@ -1,0 +1,34 @@
+{
+  "id": "yp.settlement",
+  "regionId": "yellow_pathway",
+  "sceneId": "oz.yellow_settlement.v4",
+  "entryPoints": [
+    {"id": "from_garden", "position": {"x": 0, "z": 12}, "cameraYaw": 0},
+    {"id": "from_creek", "position": {"x": 0, "z": -13}, "cameraYaw": 3.141592653589793}
+  ],
+  "objectIds": ["garden_path", "survey_lamp", "shelter_plot", "creek_path", "signal_post", "pip", "memory_table", "home_flowerbed", "leon_porch", "vel_porch", "home_radio"],
+  "interactions": [
+    {"id": "play_patch_home", "objectId": "home_radio", "kind": "talk"},
+    {"id": "return_garden", "objectId": "garden_path", "kind": "travel"},
+    {"id": "hear_leon_home", "objectId": "leon_porch", "kind": "talk"},
+    {"id": "visit_vel_home", "objectId": "vel_porch", "kind": "talk"},
+    {"id": "activate_lamp", "objectId": "survey_lamp", "kind": "activate"},
+    {"id": "inspect_plot", "objectId": "shelter_plot", "kind": "inspect"},
+    {"id": "take_shelter_plan", "objectId": "shelter_plot", "kind": "activate"},
+    {"id": "travel_creek", "objectId": "creek_path", "kind": "travel"},
+    {"id": "start_signal", "objectId": "signal_post", "kind": "inspect"},
+    {"id": "restore_signal", "objectId": "signal_post", "kind": "activate"},
+    {"id": "pip_request", "objectId": "pip", "kind": "talk"},
+    {"id": "pip_names", "objectId": "pip", "kind": "talk"},
+    {"id": "pip_feelings", "objectId": "pip", "kind": "talk"},
+    {"id": "pip_thanks", "objectId": "pip", "kind": "talk"},
+    {"id": "build_shelter_frame", "objectId": "shelter_plot", "kind": "activate"},
+    {"id": "build_shelter_roof", "objectId": "shelter_plot", "kind": "activate"},
+    {"id": "letter_request", "objectId": "pip", "kind": "talk"},
+    {"id": "letter_thanks", "objectId": "pip", "kind": "talk"},
+    {"id": "arrange_memory_table", "objectId": "memory_table", "kind": "activate"},
+    {"id": "plant_night_bloom", "objectId": "home_flowerbed", "kind": "activate"},
+    {"id": "departure_pip", "objectId": "pip", "kind": "talk"},
+    {"id": "mount_album", "objectId": "memory_table", "kind": "inspect"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "S02", "rewardVersion": 1, "prerequisites": ["Q01.04"],
+  "journalTitle": {"en": "The night flower", "ru": "Ночной цветок"},
+  "optional": true,
+  "objectives": [
+    {"id": "request", "journalTitle": {"en": "Ask Luma about the night flower", "ru": "Расспросить Луму о ночном цветке"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "night_request", "event": "dialogueBeatCompleted", "requires": []},
+    {"id": "observe", "journalTitle": {"en": "Examine the flower marker", "ru": "Рассмотреть метку цветка"}, "mapId": "yp.creek", "objectId": "night_marker", "interactionId": "observe_night_flower", "event": "interactionCompleted", "requires": ["request"]},
+    {"id": "listen", "journalTitle": {"en": "Listen to the flower's signal", "ru": "Послушать сигнал цветка"}, "mapId": "yp.creek", "objectId": "night_marker", "interactionId": "listen_night_flower", "event": "interactionCompleted", "requires": ["observe"]},
+    {"id": "cutting", "journalTitle": {"en": "Find the bud that answered", "ru": "Найди бутон, который откликнулся"}, "mapId": "yp.creek", "objectId": "night_bud_blue", "interactionId": "take_night_cutting", "event": "interactionCompleted", "requires": ["listen"], "grants": {"night_cutting": 1}},
+    {"id": "return", "journalTitle": {"en": "Bring the cutting to Luma", "ru": "Принести черенок Луме"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "return_night_cutting", "event": "dialogueBeatCompleted", "requires": ["cutting"], "requiresItems": {"night_cutting": 1}, "costs": {"night_cutting": 1}, "grants": {"night_bloom": 1}},
+    {"id": "plant", "journalTitle": {"en": "Plant the flower beside Pip's house", "ru": "Посади цветок у дома Пипа"}, "mapId": "yp.settlement", "objectId": "home_flowerbed", "interactionId": "plant_night_bloom", "event": "interactionCompleted", "requires": ["return"], "requiresItems": {"night_bloom": 1}, "costs": {"night_bloom": 1}}
+  ],
+  "rewardItems": {}, "completionFlags": ["home_night_flower_planted"]
+}

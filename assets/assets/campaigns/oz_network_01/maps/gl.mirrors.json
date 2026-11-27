@@ -1,0 +1,33 @@
+{
+  "id":"gl.mirrors","regionId":"glass_lands","sceneId":"oz.mira_garden.v2",
+  "entryPoints":[
+    {"id":"from_passage","position":{"x":0,"z":13.9},"cameraYaw":-0.18},
+    {"id":"from_gallery","position":{"x":-4.25,"z":-11.6},"cameraYaw":0.94},
+    {"id":"by_mira","position":{"x":-3.5,"z":9.65},"cameraYaw":0},
+    {"id":"by_cup","position":{"x":-6.8,"z":3.15},"cameraYaw":0},
+    {"id":"by_rill","position":{"x":6.2,"z":2.4},"cameraYaw":0},
+    {"id":"by_wheel","position":{"x":4.6,"z":-4.4},"cameraYaw":0},
+    {"id":"by_seat","position":{"x":-0.5,"z":-8.5},"cameraYaw":0},
+    {"id":"by_tray","position":{"x":-9.5,"z":8},"cameraYaw":0}
+  ],
+  "objectIds":["return_trellis","mira_stool","blue_cup","dry_rill","bed_valve","listening_seat","seed_tray","matte_leaf","ochre_flags"],
+  "interactions":[
+    {"id":"to_passage","objectId":"return_trellis","kind":"travel"},
+    {"id":"to_gallery","objectId":"ochre_flags","kind":"travel"},
+    {"id":"meet","objectId":"mira_stool","kind":"talk"},
+    {"id":"measure","objectId":"blue_cup","kind":"talk"},
+    {"id":"trace","objectId":"dry_rill","kind":"talk"},
+    {"id":"water","objectId":"bed_valve","kind":"activate"},
+    {"id":"doubt","objectId":"listening_seat","kind":"talk"},
+    {"id":"cut_request","objectId":"seed_tray","kind":"talk"},
+    {"id":"cut_find","objectId":"matte_leaf","kind":"talk"},
+    {"id":"cut_plant","objectId":"seed_tray","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"meetGlassMira","sourceId":"loc4/04-true-or-false","scriptPack":"glass_lands","objectId":"mira_stool","actId":"glass.meetGlassMira","saveKey":"glass:oz1.loc4.04:mira","requires":"welcomeLeon","replayAt":"by_mira","action":"meetBedKeeper","before":"closedBed","after":"keeperHeard"},
+    {"id":"readWaterCup","sourceId":"loc4/04-true-or-false","scriptPack":"glass_lands","objectId":"blue_cup","actId":"glass.readWaterCup","saveKey":"glass:oz1.loc4.04:cup","requires":"meetGlassMira","replayAt":"by_cup","action":"readBlueCup","before":"cupUntested","after":"levelMarked"},
+    {"id":"traceDryRill","sourceId":"loc4/04-true-or-false","scriptPack":"glass_lands","objectId":"dry_rill","actId":"glass.traceDryRill","saveKey":"glass:oz1.loc4.04:rill","requires":"readWaterCup","replayAt":"by_rill","action":"testRill","before":"dryRill","after":"plugLifted"},
+    {"id":"waterGlassBed","sourceId":"loc4/04-true-or-false","objectId":"bed_valve","actId":"glass.waterGlassBed","saveKey":"glass:oz1.loc4.04:water","requires":"traceDryRill","replayAt":"by_wheel","action":"giveWater","before":"valveWait","after":"irisOpen"},
+    {"id":"shareLexisDoubt","sourceId":"loc4/05-lexi-doubts","scriptPack":"glass_lands","objectId":"listening_seat","actId":"glass.shareLexisDoubt","saveKey":"glass:oz1.loc4.05:seat","requires":"waterGlassBed","replayAt":"by_seat","action":"sitByLeon","before":"quietSeat","after":"doubtShared"}
+  ]
+}

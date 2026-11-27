@@ -1,0 +1,20 @@
+{
+  "id":"mf.tin_crossing","regionId":"memory_field","sceneId":"oz.tin_crossing.v1",
+  "entryPoints":[
+    {"id":"from_terrace","position":{"x":0,"z":12.4},"cameraYaw":0},
+    {"id":"before_plate","position":{"x":0,"z":6.1},"cameraYaw":0},
+    {"id":"by_rail","position":{"x":1.3,"z":-3.4},"cameraYaw":0},
+    {"id":"from_forest","position":{"x":0,"z":-10.5},"cameraYaw":3.14}
+  ],
+  "objectIds":["terrace_return","brass_plate","bridge_rail","tin_arch"],
+  "interactions":[
+    {"id":"back","kind":"travel","objectId":"terrace_return"},
+    {"id":"step_on_plate","kind":"walk","objectId":"brass_plate"},
+    {"id":"choose_path","kind":"talk","objectId":"bridge_rail"},
+    {"id":"enter_wood","kind":"travel","objectId":"tin_arch"}
+  ],
+  "storyLinks":[
+    {"id":"bridgeLamp","sourceId":"loc2/11-moving-to-sector-tin-wood","objectId":"brass_plate","actId":"memory.bridgeLamp","saveKey":"memory:oz1.loc2.11:plate","requires":"mistSignal","replayAt":"before_plate","action":"bridgeLamp","before":"bridgeLamp","after":"plateLit"},
+    {"id":"chooseTinWood","sourceId":"loc2/11-moving-to-sector-tin-wood","scriptPack":"memory_field","objectId":"bridge_rail","actId":"memory.chooseTinWood","saveKey":"memory:oz1.loc2.11:decision","requires":"bridgeLamp","replayAt":"by_rail","action":"askAtRail","before":"bridgeLamp","after":"enterTinWood"}
+  ]
+}

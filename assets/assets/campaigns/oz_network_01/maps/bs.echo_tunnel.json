@@ -1,0 +1,29 @@
+{
+  "id":"bs.echo_tunnel",
+  "regionId":"bugspire",
+  "sceneId":"oz.echo_tunnel.v2",
+  "entryPoints":[
+    {"id":"from_station","position":{"x":0,"z":14.65},"cameraYaw":0},
+    {"id":"from_walkway","position":{"x":5.1,"z":-15.4},"cameraYaw":0},
+    {"id":"by_belt","position":{"x":-4.5,"z":9.1},"cameraYaw":0},
+    {"id":"by_knock","position":{"x":5.4,"z":1.5},"cameraYaw":0},
+    {"id":"by_tag","position":{"x":-4.7,"z":-4.8},"cameraYaw":0},
+    {"id":"by_scarf","position":{"x":2,"z":-10.7},"cameraYaw":0}
+  ],
+  "objectIds":["loop_horn","answer_tube","belt_splice","blocked_grille","station_ladder","walkway_stair","repeater_ears"],
+  "interactions":[
+    {"id":"catchCutVoice","objectId":"loop_horn","kind":"talk"},
+    {"id":"tryFreshQuestion","objectId":"answer_tube","kind":"talk"},
+    {"id":"tagEchoBelt","objectId":"belt_splice","kind":"activate"},
+    {"id":"markLivePipe","objectId":"blocked_grille","kind":"talk"},
+    {"id":"echo_to_station","objectId":"station_ladder","kind":"travel"},
+    {"id":"echo_to_walkway","objectId":"walkway_stair","kind":"travel"},
+    {"id":"radio_tune","objectId":"repeater_ears","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"catchCutVoice","sourceId":"loc7/04-bug-echoes","scriptPack":"bugspire","objectId":"loop_horn","actId":"bug.catchCutVoice","saveKey":"bug:oz1.loc7.04:belt","requires":"compareSenderSlips","replayAt":"by_belt","action":"catchCutVoiceAction","before":"catchCutVoice","after":"catchCutVoiceAfter"},
+    {"id":"tryFreshQuestion","sourceId":"loc7/04-bug-echoes","scriptPack":"bugspire","objectId":"answer_tube","actId":"bug.tryFreshQuestion","saveKey":"bug:oz1.loc7.04:knock","requires":"catchCutVoice","replayAt":"by_knock","action":"tryFreshQuestionAction","before":"tryFreshQuestion","after":"tryFreshQuestionAfter"},
+    {"id":"tagEchoBelt","sourceId":"loc7/04-bug-echoes","objectId":"belt_splice","actId":"bug.tagEchoBelt","saveKey":"bug:oz1.loc7.04:tag","requires":"tryFreshQuestion","replayAt":"by_tag","action":"tagEchoBeltAction","before":"tagEchoBelt","after":"tagEchoBeltAfter"},
+    {"id":"markLivePipe","sourceId":"loc7/04-bug-echoes","scriptPack":"bugspire","objectId":"blocked_grille","actId":"bug.markLivePipe","saveKey":"bug:oz1.loc7.04:scarf","requires":"tagEchoBelt","replayAt":"by_scarf","action":"markLivePipeAction","before":"markLivePipe","after":"markLivePipeAfter"}
+  ]
+}

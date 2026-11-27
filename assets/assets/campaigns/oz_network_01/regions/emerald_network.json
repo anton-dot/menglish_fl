@@ -1,0 +1,14 @@
+{
+  "id":"emerald_network",
+  "maps":[
+    {"id":"en.courtyard","file":"maps/en.courtyard.json"},
+    {"id":"en.core","file":"maps/en.core.json"},
+    {"id":"en.classroom","file":"maps/en.classroom.json"}
+  ],
+  "transitions":[
+    {"id":"emerald_to_gateway","fromMapId":"en.courtyard","exitObjectId":"steady_arch","toMapId":"ag.gateway","entryAnchorId":"from_courtyard","routeHint":"backToTyne"},
+    {"id":"courtyard_to_core","fromMapId":"en.courtyard","exitObjectId":"mirror_passage","toMapId":"en.core","entryAnchorId":"from_courtyard","routeHint":"throughMirror","requiresStory":"tellMirrorStory"},
+    {"id":"core_to_courtyard","fromMapId":"en.core","exitObjectId":"mirror_arch","toMapId":"en.courtyard","entryAnchorId":"from_core","routeHint":"backToMirrors"},
+    {"id":"core_to_classroom","fromMapId":"en.core","exitObjectId":"day_seam","toMapId":"en.classroom","entryAnchorId":"wake_at_desk","routeHint":"wakeAtDesk","requiresStory":"watchLeonLeap"}
+  ]
+}

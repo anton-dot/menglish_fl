@@ -1,0 +1,14 @@
+{
+  "id":"S19",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":["Q01.05"],
+  "requiresStory":"askWhatWasReal",
+  "replayAt":"by_question",
+  "journalTitle":{"en":"One more question","ru":"Ещё один вопрос"},
+  "objectives":[
+    {"id":"ask","mapId":"en.classroom","objectId":"question_seat","interactionId":"teacher_ask","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Ask the Teacher a question of your own","ru":"Задать Учительнице свой вопрос"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":["teacher_question_heard"]
+}

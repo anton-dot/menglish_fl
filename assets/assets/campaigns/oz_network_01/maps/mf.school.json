@@ -1,0 +1,30 @@
+{
+  "id":"mf.school","regionId":"memory_field","sceneId":"oz.schoolyard.v5",
+  "entryPoints":[
+    {"id":"from_grove","position":{"x":0,"z":13},"cameraYaw":0},
+    {"id":"by_window","position":{"x":-7,"z":-5.5},"cameraYaw":0},
+    {"id":"by_notebook","position":{"x":7,"z":-1.7},"cameraYaw":0},
+    {"id":"by_case","position":{"x":-2.5,"z":-6.7},"cameraYaw":0},
+    {"id":"by_photo","position":{"x":0.8,"z":4.2},"cameraYaw":0},
+    {"id":"by_lantern","position":{"x":2,"z":-12.2},"cameraYaw":3.14},
+    {"id":"from_bureau","position":{"x":12,"z":3.5},"cameraYaw":-1.57}
+  ],
+  "objectIds":["grove_path","chalk_window","lesson_book","brass_case","chalk_photo","lantern_path","album_bell","bureau_gate"],
+  "interactions":[
+    {"id":"enter_bureau","objectId":"bureau_gate","kind":"travel"},
+    {"id":"leave_yard","objectId":"grove_path","kind":"travel"},
+    {"id":"recall_school","objectId":"chalk_window","kind":"talk"},
+    {"id":"open_class_book","objectId":"lesson_book","kind":"inspect"},
+    {"id":"open_pencil_case","objectId":"brass_case","kind":"inspect"},
+    {"id":"take_school_photo","objectId":"chalk_photo","kind":"talk"},
+    {"id":"follow_lanterns","objectId":"lantern_path","kind":"travel"},
+    {"id":"read_bell_print","objectId":"album_bell","kind":"inspect"}
+  ],
+  "storyLinks":[
+    {"id":"schoolWindows","sourceId":"loc2/07-that-was-my-school","scriptPack":"memory_field","objectId":"chalk_window","actId":"memory.schoolWindows","saveKey":"memory:oz1.loc2.07:window","requires":"freeEli","replayAt":"by_window","action":"findWindow","before":"schoolQuiet","after":"windowLit"},
+    {"id":"schoolNotebook","sourceId":"loc2/07-that-was-my-school","scriptPack":"memory_field","objectId":"lesson_book","actId":"memory.schoolNotebook","saveKey":"memory:oz1.loc2.07:lesson","requires":"schoolWindows","replayAt":"by_notebook","action":"openNotebook","before":"bookClosed","after":"openSchoolPage"},
+    {"id":"packedPencil","sourceId":"loc2/08-guess-what-i-had","scriptPack":"memory_field","objectId":"brass_case","actId":"memory.packedPencil","saveKey":"memory:oz1.loc2.08:pencil","requires":"schoolNotebook","replayAt":"by_case","action":"openCase","before":"bookClosed","after":"caseFound"},
+    {"id":"eliPhoto","sourceId":"loc2/08-guess-what-i-had","scriptPack":"memory_field","objectId":"chalk_photo","actId":"memory.eliPhoto","saveKey":"memory:oz1.loc2.08:photo","requires":"packedPencil","replayAt":"by_photo","action":"turnPhoto","before":"bookClosed","after":"photoFound"},
+    {"id":"pocketMonster","sourceId":"loc2/08-guess-what-i-had","scriptPack":"memory_field","objectId":"lesson_book","actId":"memory.pocketMonster","saveKey":"memory:oz1.loc2.08:bag","requires":"eliPhoto","replayAt":"by_notebook","action":"arrangeBag","before":"bookClosed","after":"bagRemembered"}
+  ]
+}

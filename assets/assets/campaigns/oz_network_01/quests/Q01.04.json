@@ -1,0 +1,13 @@
+{
+  "id": "Q01.04", "rewardVersion": 1, "prerequisites": ["SUPPLY.YP01"],
+  "journalTitle": {"en": "A home for Pip", "ru": "Дом для Пипа"},
+  "objectives": [
+    {"id": "request", "journalTitle": {"en": "Meet Pip at the foundation", "ru": "Встретить Пипа у фундамента"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "pip_request", "event": "dialogueBeatCompleted", "requires": []},
+    {"id": "names", "journalTitle": {"en": "Put your name on Pip's plan", "ru": "Подпиши план Пипа"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "pip_names", "event": "dialogueBeatCompleted", "requires": ["request"]},
+    {"id": "feelings", "journalTitle": {"en": "Talk to Buzz about how you feel", "ru": "Расскажи Баззу, как ты себя чувствуешь"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "pip_feelings", "event": "dialogueBeatCompleted", "requires": ["names"]},
+    {"id": "frame", "journalTitle": {"en": "Build the frame", "ru": "Построить каркас"}, "mapId": "yp.settlement", "objectId": "shelter_plot", "interactionId": "build_shelter_frame", "event": "interactionCompleted", "requires": ["feelings"], "requiresItems": {"shelter_plan": 1}, "costs": {"lumen": 1, "fiber": 3}},
+    {"id": "roof", "journalTitle": {"en": "Finish the roof", "ru": "Достроить крышу"}, "mapId": "yp.settlement", "objectId": "shelter_plot", "interactionId": "build_shelter_roof", "event": "interactionCompleted", "requires": ["frame"], "requiresItems": {"shelter_plan": 1}, "costs": {"lumen": 3, "fiber": 3}},
+    {"id": "thanks", "journalTitle": {"en": "Visit Pip at home", "ru": "Навестить Пипа дома"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "pip_thanks", "event": "dialogueBeatCompleted", "requires": ["roof"]}
+  ],
+  "rewardItems": {}, "completionFlags": ["first_shelter_built"]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "lexemes": [
+    {"id": "light", "word": "light", "translations": {"en": "light", "ru": "свет", "vi": "ánh sáng", "hi": "प्रकाश", "de": "Licht", "zh": "光", "id": "cahaya", "pt": "luz", "fr": "lumière", "tr": "ışık", "th": "แสง"}},
+    {"id": "leaf", "word": "leaf", "translations": {"en": "leaf", "ru": "лист", "vi": "chiếc lá", "hi": "पत्ता", "de": "Blatt", "zh": "叶子", "id": "daun", "pt": "folha", "fr": "feuille", "tr": "yaprak", "th": "ใบไม้"}},
+    {"id": "help", "word": "help", "translations": {"en": "help", "ru": "помощь", "vi": "sự giúp đỡ", "hi": "मदद", "de": "Hilfe", "zh": "帮助", "id": "bantuan", "pt": "ajuda", "fr": "aide", "tr": "yardım", "th": "ความช่วยเหลือ"}}
+  ]
+}

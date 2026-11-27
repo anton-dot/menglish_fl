@@ -1,0 +1,32 @@
+{
+  "id":"ah.courtyard","regionId":"archive_heights","sceneId":"oz.archive_court.v2",
+  "entryPoints":[
+    {"id":"from_glass","position":{"x":0,"z":14.65},"cameraYaw":-0.17},
+    {"id":"from_workshop","position":{"x":1.8,"z":-12.55},"cameraYaw":2.95},
+    {"id":"by_index","position":{"x":-0.85,"z":10.5},"cameraYaw":0},
+    {"id":"by_loan","position":{"x":-6.6,"z":5.4},"cameraYaw":0},
+    {"id":"by_press","position":{"x":6.2,"z":2.15},"cameraYaw":0},
+    {"id":"by_cards","position":{"x":-4.6,"z":-4.35},"cameraYaw":0},
+    {"id":"before_scuffs","position":{"x":-0.8,"z":-5.2},"cameraYaw":0},
+    {"id":"by_alcove","position":{"x":4.4,"z":-9.9},"cameraYaw":0}
+  ],
+  "objectIds":["glass_stair","ada_desk","loan_rail","mending_press","card_drawers","brass_scuffs","alcove_stool","spindle_arch"],
+  "interactions":[
+    {"id":"back","objectId":"glass_stair","kind":"travel"},
+    {"id":"to_thread_room","objectId":"spindle_arch","kind":"travel"},
+    {"id":"readArchiveIndex","objectId":"ada_desk","kind":"talk"},
+    {"id":"lightLoanShelf","objectId":"loan_rail","kind":"talk"},
+    {"id":"lightMendingShelf","objectId":"mending_press","kind":"talk"},
+    {"id":"lightCardShelf","objectId":"card_drawers","kind":"activate"},
+    {"id":"followArchiveSteps","objectId":"brass_scuffs","kind":"walk"},
+    {"id":"meetArchivistVel","objectId":"alcove_stool","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"readArchiveIndex","sourceId":"loc5/01-archive-arrival","scriptPack":"archive_heights","objectId":"ada_desk","actId":"archive.readArchiveIndex","saveKey":"archive:oz1.loc5.01:index","requires":"nameArchiveTrail","replayAt":"by_index","action":"readArchiveIndexAction","before":"readArchiveIndexBefore","after":"readArchiveIndexAfter"},
+    {"id":"lightLoanShelf","sourceId":"loc5/01-archive-arrival","scriptPack":"archive_heights","objectId":"loan_rail","actId":"archive.lightLoanShelf","saveKey":"archive:oz1.loc5.01:loan","requires":"readArchiveIndex","replayAt":"by_loan","action":"lightLoanShelfAction","before":"lightLoanShelfBefore","after":"lightLoanShelfAfter"},
+    {"id":"lightMendingShelf","sourceId":"loc5/01-archive-arrival","scriptPack":"archive_heights","objectId":"mending_press","actId":"archive.lightMendingShelf","saveKey":"archive:oz1.loc5.01:mend","requires":"lightLoanShelf","replayAt":"by_press","action":"lightMendingShelfAction","before":"lightMendingShelfBefore","after":"lightMendingShelfAfter"},
+    {"id":"lightCardShelf","sourceId":"loc5/01-archive-arrival","objectId":"card_drawers","actId":"archive.lightCardShelf","saveKey":"archive:oz1.loc5.01:cards","requires":"lightMendingShelf","replayAt":"by_cards","action":"lightCardShelfAction","before":"lightCardShelfBefore","after":"lightCardShelfAfter"},
+    {"id":"followArchiveSteps","sourceId":"loc5/02-who-is-that","objectId":"brass_scuffs","actId":"archive.followArchiveSteps","saveKey":"archive:oz1.loc5.02:scuffs","requires":"lightCardShelf","replayAt":"before_scuffs","action":"followArchiveStepsAction","before":"followArchiveStepsBefore","after":"followArchiveStepsAfter"},
+    {"id":"meetArchivistVel","sourceId":"loc5/02-who-is-that","scriptPack":"archive_heights","objectId":"alcove_stool","actId":"archive.meetArchivistVel","saveKey":"archive:oz1.loc5.02:vel","requires":"followArchiveSteps","replayAt":"by_alcove","action":"meetArchivistVelAction","before":"meetArchivistVelBefore","after":"meetArchivistVelAfter"}
+  ]
+}

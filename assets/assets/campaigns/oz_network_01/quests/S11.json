@@ -1,0 +1,11 @@
+{
+  "id":"S11","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"openWaterEar","replayAt":"by_lost_light",
+  "journalTitle":{"en":"A light looking for home","ru":"Огонёк ищет дом"},
+  "objectives":[
+    {"id":"offer","mapId":"la.core_garden","objectId":"light_cradle","interactionId":"courier_offer","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Find the lost light in its cup","ru":"Найти заблудившийся огонёк в чаше"}},
+    {"id":"leaf","mapId":"la.core_garden","objectId":"courier_leaf","interactionId":"courier_leaf","event":"dialogueBeatCompleted","requires":["offer"],"journalTitle":{"en":"Call the light to the tall leaf","ru":"Позвать огонёк к высокому листу"}},
+    {"id":"hoop","mapId":"la.core_garden","objectId":"courier_hoop","interactionId":"courier_hoop","event":"dialogueBeatCompleted","requires":["leaf"],"journalTitle":{"en":"Guide the light through the open hoop","ru":"Провести огонёк сквозь разомкнутое кольцо"}},
+    {"id":"home","mapId":"la.core_garden","objectId":"courier_nest","interactionId":"courier_home","event":"dialogueBeatCompleted","requires":["hoop"],"journalTitle":{"en":"Call the light to its hanging nest","ru":"Позвать огонёк к подвесному гнезду"}}
+  ],
+  "rewardItems":{},"completionFlags":["courier_light_home"]
+}

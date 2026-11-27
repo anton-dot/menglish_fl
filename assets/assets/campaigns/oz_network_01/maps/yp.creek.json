@@ -1,0 +1,30 @@
+{
+  "id": "yp.creek",
+  "regionId": "yellow_pathway",
+  "sceneId": "oz.yellow_creek.v1",
+  "entryPoints": [
+    {"id": "from_settlement", "position": {"x": 0, "z": 23}, "cameraYaw": 0},
+    {"id": "from_memory", "position": {"x": 0, "z": -21}, "cameraYaw": 3.141592653589793}
+  ],
+  "objectIds": ["settlement_path", "blue_bloom", "gold_bloom", "pink_bloom", "echo_pool", "far_fork", "creek_light_pod", "creek_fiber_reed", "mailbag_blue", "mailbag_red", "mailbag_gold", "night_marker", "night_bud_blue", "night_bud_gold", "night_bud_pink"],
+  "interactions": [
+    {"id": "return_settlement", "objectId": "settlement_path", "kind": "travel"},
+    {"id": "observe_blue", "objectId": "blue_bloom", "kind": "activate"},
+    {"id": "inspect_gold", "objectId": "gold_bloom", "kind": "inspect"},
+    {"id": "inspect_pink", "objectId": "pink_bloom", "kind": "inspect"},
+    {"id": "wake_pool", "objectId": "echo_pool", "kind": "activate"},
+    {"id": "inspect_fork", "objectId": "far_fork", "kind": "inspect"},
+    {"id": "prepare_far_route", "objectId": "far_fork", "kind": "activate"},
+    {"id": "travel_memory", "objectId": "far_fork", "kind": "travel"},
+    {"id": "gather_creek_lumen", "objectId": "creek_light_pod", "kind": "activate"},
+    {"id": "gather_creek_fiber", "objectId": "creek_fiber_reed", "kind": "listen"},
+    {"id": "recover_letter", "objectId": "mailbag_blue", "kind": "activate"},
+    {"id": "inspect_red_bag", "objectId": "mailbag_red", "kind": "inspect"},
+    {"id": "inspect_gold_bag", "objectId": "mailbag_gold", "kind": "inspect"},
+    {"id": "observe_night_flower", "objectId": "night_marker", "kind": "inspect"},
+    {"id": "listen_night_flower", "objectId": "night_marker", "kind": "listen"},
+    {"id": "take_night_cutting", "objectId": "night_bud_blue", "kind": "activate"},
+    {"id": "inspect_night_gold", "objectId": "night_bud_gold", "kind": "inspect"},
+    {"id": "inspect_night_pink", "objectId": "night_bud_pink", "kind": "inspect"}
+  ]
+}

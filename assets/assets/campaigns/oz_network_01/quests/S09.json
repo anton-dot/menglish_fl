@@ -1,0 +1,10 @@
+{
+  "id":"S09","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"readWithVisitor","replayAt":"by_basket",
+  "journalTitle":{"en":"Two readers, two bookmarks","ru":"Две читательницы и две закладки"},
+  "objectives":[
+    {"id":"offer","mapId":"ah.reading_house","objectId":"return_basket","interactionId":"bookmarks_offer","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Check the returns basket on the reading porch","ru":"Заглянуть в корзину с книгами на читальной веранде"}},
+    {"id":"lamp","mapId":"ah.reading_house","objectId":"ada_lampmark","interactionId":"bookmarks_lamp","event":"dialogueBeatCompleted","requires":["offer"],"journalTitle":{"en":"Return the lamp bookmark to its reader","ru":"Вернуть закладку с лампой её хозяйке"}},
+    {"id":"track","mapId":"ah.reading_house","objectId":"nell_trackmark","interactionId":"bookmarks_track","event":"dialogueBeatCompleted","requires":["lamp"],"journalTitle":{"en":"Return the paw bookmark and read the readers’ letter","ru":"Вернуть закладку со следом и прочитать письмо читательниц"}}
+  ],
+  "rewardItems":{},"completionFlags":["bookmark_letter_home"]
+}

@@ -1,0 +1,31 @@
+{
+  "id":"ag.valley",
+  "regionId":"aurora_gate",
+  "sceneId":"oz.aurora_valley.v2",
+  "entryPoints":[
+    {"id":"from_threshold","position":{"x":0,"z":15},"cameraYaw":0},
+    {"id":"by_light","position":{"x":0,"z":13.05},"cameraYaw":0},
+    {"id":"by_prism","position":{"x":-4.98,"z":6.81},"cameraYaw":0},
+    {"id":"by_call","position":{"x":4.73,"z":1.02},"cameraYaw":0},
+    {"id":"by_purpose","position":{"x":-0.35,"z":-6.2},"cameraYaw":0},
+    {"id":"by_index","position":{"x":4.62,"z":-11.53},"cameraYaw":0},
+    {"id":"from_gardens","position":{"x":7.65,"z":-15.67},"cameraYaw":2.75}
+  ],
+  "objectIds":["return_seam","sun_sill","prism_perch","visitor_prism","keepers_court","garden_index","garden_descent"],
+  "interactions":[
+    {"id":"back_through_seam","objectId":"return_seam","kind":"travel"},
+    {"id":"seeLightWithoutData","objectId":"sun_sill","kind":"walk"},
+    {"id":"readAuroraLight","objectId":"prism_perch","kind":"talk"},
+    {"id":"turnVisitorPrism","objectId":"visitor_prism","kind":"activate"},
+    {"id":"introduceToKeeper","objectId":"keepers_court","kind":"talk"},
+    {"id":"openGardenIndex","objectId":"garden_index","kind":"activate"},
+    {"id":"enter_three_gardens","objectId":"garden_descent","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"seeLightWithoutData","sourceId":"loc9/01-out-of-the-shadow","objectId":"sun_sill","actId":"aurora.seeLightWithoutData","saveKey":"aurora:oz1.loc9.01:light","requires":"sayFarewellAtDoor","replayAt":"by_light","action":"seeLightWithoutDataAction","before":"seeLightWithoutData","after":"seeLightWithoutDataAfter"},
+    {"id":"readAuroraLight","sourceId":"loc9/01-out-of-the-shadow","scriptPack":"aurora_gate","objectId":"prism_perch","actId":"aurora.readAuroraLight","saveKey":"aurora:oz1.loc9.01:prism","requires":"seeLightWithoutData","replayAt":"by_prism","action":"readAuroraLightAction","before":"readAuroraLight","after":"readAuroraLightAfter"},
+    {"id":"turnVisitorPrism","sourceId":"loc9/02-the-gatekeeper","objectId":"visitor_prism","actId":"aurora.turnVisitorPrism","saveKey":"aurora:oz1.loc9.02:call","requires":"readAuroraLight","replayAt":"by_call","action":"turnVisitorPrismAction","before":"turnVisitorPrism","after":"turnVisitorPrismAfter"},
+    {"id":"introduceToKeeper","sourceId":"loc9/02-the-gatekeeper","scriptPack":"aurora_gate","objectId":"keepers_court","actId":"aurora.introduceToKeeper","saveKey":"aurora:oz1.loc9.02:purpose","requires":"turnVisitorPrism","replayAt":"by_purpose","action":"introduceToKeeperAction","before":"introduceToKeeper","after":"introduceToKeeperAfter"},
+    {"id":"openGardenIndex","sourceId":"loc9/02-the-gatekeeper","objectId":"garden_index","actId":"aurora.openGardenIndex","saveKey":"aurora:oz1.loc9.02:index","requires":"introduceToKeeper","replayAt":"by_index","action":"openGardenIndexAction","before":"openGardenIndex","after":"openGardenIndexAfter"}
+  ]
+}

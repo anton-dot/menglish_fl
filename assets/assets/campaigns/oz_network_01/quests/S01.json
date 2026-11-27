@@ -1,0 +1,14 @@
+{
+  "id": "S01", "rewardVersion": 1, "prerequisites": ["Q01.04"],
+  "journalTitle": {"en": "A letter for Luma", "ru": "Письмо для Лумы"},
+  "optional": true,
+  "objectives": [
+    {"id": "request", "journalTitle": {"en": "Ask Pip about the missing letter", "ru": "Спроси Пипа о пропавшем письме"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "letter_request", "event": "dialogueBeatCompleted", "requires": []},
+    {"id": "luma_clue", "journalTitle": {"en": "Ask Luma about the seal", "ru": "Спроси Луму о печати"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "letter_luma_clue", "event": "dialogueBeatCompleted", "requires": ["request"]},
+    {"id": "buzz_clue", "journalTitle": {"en": "Ask Buzz where he saw the bag", "ru": "Спроси Базза, где он видел сумку"}, "mapId": "yp.garden", "objectId": "buzz", "interactionId": "letter_buzz_clue", "event": "dialogueBeatCompleted", "requires": ["request"]},
+    {"id": "recover", "journalTitle": {"en": "Find the letter in the mailbag", "ru": "Найти письмо в почтовой сумке"}, "mapId": "yp.creek", "objectId": "mailbag_blue", "interactionId": "recover_letter", "event": "interactionCompleted", "requires": ["luma_clue", "buzz_clue"], "grants": {"luma_letter": 1}},
+    {"id": "deliver", "journalTitle": {"en": "Deliver the letter to Luma", "ru": "Передать письмо Луме"}, "mapId": "yp.garden", "objectId": "luma", "interactionId": "deliver_letter", "event": "dialogueBeatCompleted", "requires": ["recover"], "requiresItems": {"luma_letter": 1}, "costs": {"luma_letter": 1}},
+    {"id": "thanks", "journalTitle": {"en": "Tell Pip the letter arrived", "ru": "Сообщить Пипу о доставке"}, "mapId": "yp.settlement", "objectId": "pip", "interactionId": "letter_thanks", "event": "dialogueBeatCompleted", "requires": ["deliver"]}
+  ],
+  "rewardItems": {}, "completionFlags": ["home_mail_place_ready"]
+}

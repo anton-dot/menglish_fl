@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "oz.inventory.1",
+  "items": [
+    {
+      "id": "lumen", "kind": "material", "stackLimit": 2147483647,
+      "name": {"en": "Light", "ru": "Свет"},
+      "description": {"en": "Stored garden light for lamps, repairs and shelters.", "ru": "Собранный свет сада для фонарей, ремонта и убежищ."}
+    },
+    {
+      "id": "fiber", "kind": "material", "stackLimit": 2147483647,
+      "name": {"en": "Living fiber", "ru": "Живое волокно"},
+      "description": {"en": "Soft, strong plant fiber for shelter frames and roofs.", "ru": "Мягкое прочное растительное волокно для каркасов и крыш убежищ."}
+    },
+    {
+      "id": "shelter_plan", "kind": "questItem", "stackLimit": 1,
+      "name": {"en": "Garden shelter plan", "ru": "План садового убежища"},
+      "description": {"en": "A unique plan for the first shelter. Not a building material.", "ru": "Уникальный план первого убежища. Это не строительный материал."}
+    },
+    {
+      "id": "garden_light", "kind": "questCharge", "stackLimit": 2,
+      "name": {"en": "Flower light", "ru": "Свет для цветов"},
+      "description": {"en": "The two charges from Luma's well, reserved for the sleeping flowers.", "ru": "Два заряда из источника Лумы, предназначенные для спящих цветов."}
+    },
+    {
+      "id": "luma_letter", "kind": "questItem", "stackLimit": 1,
+      "name": {"en": "Luma's letter", "ru": "Письмо Лумы"},
+      "description": {"en": "The letter from the blue bag with a leaf seal. Deliver it to Luma.", "ru": "Письмо из синей сумки с печатью-листом. Доставь его Луме."}
+    },
+    {
+      "id": "night_cutting", "kind": "questItem", "stackLimit": 1,
+      "name": {"en": "Night-flower cutting", "ru": "Росток ночного цветка"},
+      "description": {"en": "A small gift offered by the blue bud. Bring it to Luma.", "ru": "Маленький дар синего бутона. Принеси его Луме."}
+    },
+    {
+      "id": "night_bloom", "kind": "questItem", "stackLimit": 1,
+      "name": {"en": "Home night flower", "ru": "Ночной цветок для дома"},
+      "description": {"en": "Luma's potted gift, ready for the flowerbed beside your shelter.", "ru": "Подарок Лумы в горшочке для клумбы рядом с убежищем."}
+    }
+  ]
+}

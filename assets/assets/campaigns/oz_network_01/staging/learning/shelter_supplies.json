@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "lexemes": [
+    {"id": "light", "word": "light", "translations": {"en": "light", "ru": "свет", "vi": "ánh sáng", "hi": "प्रकाश", "de": "Licht", "zh": "光", "id": "cahaya", "pt": "luz", "fr": "lumière", "tr": "ışık", "th": "แสง"}},
+    {"id": "fiber", "word": "fiber", "translations": {"en": "fiber", "ru": "волокно", "vi": "sợi", "hi": "रेशा", "de": "Faser", "zh": "纤维", "id": "serat", "pt": "fibra", "fr": "fibre", "tr": "lif", "th": "เส้นใย"}},
+    {"id": "seed", "word": "seed", "translations": {"en": "seed", "ru": "семя", "vi": "hạt giống", "hi": "बीज", "de": "Samen", "zh": "种子", "id": "benih", "pt": "semente", "fr": "graine", "tr": "tohum", "th": "เมล็ด"}},
+    {"id": "water", "word": "water", "translations": {"en": "water", "ru": "вода", "vi": "nước", "hi": "पानी", "de": "Wasser", "zh": "水", "id": "air", "pt": "água", "fr": "eau", "tr": "su", "th": "น้ำ"}}
+  ]
+}

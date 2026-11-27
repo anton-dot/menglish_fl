@@ -1,0 +1,15 @@
+{
+  "id": "yellow_pathway",
+  "maps": [
+    {"id": "yp.garden", "file": "maps/yp.garden.json"},
+    {"id": "yp.settlement", "file": "maps/yp.settlement.json"},
+    {"id": "yp.creek", "file": "maps/yp.creek.json"}
+  ],
+  "transitions": [
+    {"id": "garden_to_settlement", "fromMapId": "yp.garden", "exitObjectId": "gate", "toMapId": "yp.settlement", "entryAnchorId": "from_garden", "requiresQuestId": "Q01.02"},
+    {"id": "settlement_to_garden", "fromMapId": "yp.settlement", "exitObjectId": "garden_path", "toMapId": "yp.garden", "entryAnchorId": "from_settlement"},
+    {"id": "settlement_to_creek", "fromMapId": "yp.settlement", "exitObjectId": "creek_path", "toMapId": "yp.creek", "entryAnchorId": "from_settlement"},
+    {"id": "creek_to_settlement", "fromMapId": "yp.creek", "exitObjectId": "settlement_path", "toMapId": "yp.settlement", "entryAnchorId": "from_creek"},
+    {"id": "creek_to_memory", "fromMapId": "yp.creek", "exitObjectId": "far_fork", "toMapId": "mf.clearing", "entryAnchorId": "from_creek", "requiresQuestId": "Q01.05"}
+  ]
+}

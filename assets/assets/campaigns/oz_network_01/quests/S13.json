@@ -1,0 +1,20 @@
+{
+  "id":"S13",
+  "rewardVersion":1,
+  "optional":true,
+  "prerequisites":[
+    "Q01.05"
+  ],
+  "requiresStory":"escortToChalk",
+  "replayAt":"by_radio",
+  "journalTitle":{"en":"The stuttering radio","ru":"Радио, которое заикается"},
+  "objectives":[
+    {"id":"offer","mapId":"bs.broken_walkway","objectId":"radio_case","interactionId":"radio_offer","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Ask Patch about the broken radio","ru":"Спросить Патча о сломанном радио"}},
+    {"id":"tune","mapId":"bs.echo_tunnel","objectId":"repeater_ears","interactionId":"radio_tune","event":"dialogueBeatCompleted","requires":["offer"],"journalTitle":{"en":"Tune the live contact in the pipe tunnel","ru":"Настроить живой контакт в тоннеле"}},
+    {"id":"send","mapId":"bs.broken_walkway","objectId":"radio_mast","interactionId":"radio_send","event":"dialogueBeatCompleted","requires":["tune"],"journalTitle":{"en":"Send three directions from the walkway","ru":"Передать с настила три указания"}}
+  ],
+  "rewardItems":{},
+  "completionFlags":[
+    "patch_radio_on_air"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id":"la.entry","regionId":"labyrinth_ai","sceneId":"oz.labyrinth_entry.v2",
+  "entryPoints":[
+    {"id":"from_archive","position":{"x":0,"z":17.4},"cameraYaw":0},
+    {"id":"by_compass","position":{"x":2.2,"z":14.37},"cameraYaw":0},
+    {"id":"by_dial","position":{"x":-6.4,"z":8.67},"cameraYaw":0},
+    {"id":"by_lattice","position":{"x":5.8,"z":6.47},"cameraYaw":0},
+    {"id":"by_leaf","position":{"x":-6.8,"z":0.27},"cameraYaw":0},
+    {"id":"by_ring","position":{"x":6.6,"z":-3.23},"cameraYaw":0},
+    {"id":"by_vein","position":{"x":-5.5,"z":-9.03},"cameraYaw":0},
+    {"id":"by_balcony","position":{"x":4.2,"z":-12.83},"cameraYaw":0},
+    {"id":"from_signs","position":{"x":2.25,"z":-15.4},"cameraYaw":3.141592653589793}
+  ],
+  "objectIds":["archive_ramp","loop_compass","sector_dial","voice_lattice","leaf_lamp","resonance_ring","vein_prism","echo_balcony","spiral_gate"],
+  "interactions":[
+    {"id":"back_archive","objectId":"archive_ramp","kind":"travel"},
+    {"id":"scanLoop","objectId":"loop_compass","kind":"talk"},
+    {"id":"alignLoopDial","objectId":"sector_dial","kind":"activate"},
+    {"id":"hearFirstSequence","objectId":"voice_lattice","kind":"talk"},
+    {"id":"markLeafTurn","objectId":"leaf_lamp","kind":"activate"},
+    {"id":"listenForLexi","objectId":"resonance_ring","kind":"talk"},
+    {"id":"lightEchoVein","objectId":"vein_prism","kind":"activate"},
+    {"id":"answerSisterEcho","objectId":"echo_balcony","kind":"talk"},
+    {"id":"follow_spiral","objectId":"spiral_gate","kind":"travel"}
+  ],
+  "storyLinks":[
+    {"id":"scanLoop","sourceId":"loc6/01-enter-the-labyrinth","scriptPack":"labyrinth_ai","objectId":"loop_compass","actId":"maze.scanLoop","saveKey":"maze:oz1.loc6.01:compass","requires":"entrustArchive","replayAt":"by_compass","action":"scanLoopAction","before":"scanLoop","after":"scanLoopAfter"},
+    {"id":"alignLoopDial","sourceId":"loc6/01-enter-the-labyrinth","objectId":"sector_dial","actId":"maze.alignLoopDial","saveKey":"maze:oz1.loc6.01:dial","requires":"scanLoop","replayAt":"by_dial","action":"alignLoopDialAction","before":"alignLoopDial","after":"alignLoopDialAfter"},
+    {"id":"hearFirstSequence","sourceId":"loc6/01-enter-the-labyrinth","scriptPack":"labyrinth_ai","objectId":"voice_lattice","actId":"maze.hearFirstSequence","saveKey":"maze:oz1.loc6.01:lattice","requires":"alignLoopDial","replayAt":"by_lattice","action":"hearFirstSequenceAction","before":"hearFirstSequence","after":"hearFirstSequenceAfter"},
+    {"id":"markLeafTurn","sourceId":"loc6/02-voices-that-shouldnt-be","objectId":"leaf_lamp","actId":"maze.markLeafTurn","saveKey":"maze:oz1.loc6.02:leaf","requires":"hearFirstSequence","replayAt":"by_leaf","action":"markLeafTurnAction","before":"markLeafTurn","after":"markLeafTurnAfter"},
+    {"id":"listenForLexi","sourceId":"loc6/02-voices-that-shouldnt-be","scriptPack":"labyrinth_ai","objectId":"resonance_ring","actId":"maze.listenForLexi","saveKey":"maze:oz1.loc6.02:ring","requires":"markLeafTurn","replayAt":"by_ring","action":"listenForLexiAction","before":"listenForLexi","after":"listenForLexiAfter"},
+    {"id":"lightEchoVein","sourceId":"loc6/02-voices-that-shouldnt-be","objectId":"vein_prism","actId":"maze.lightEchoVein","saveKey":"maze:oz1.loc6.02:vein","requires":"listenForLexi","replayAt":"by_vein","action":"lightEchoVeinAction","before":"lightEchoVein","after":"lightEchoVeinAfter"},
+    {"id":"answerSisterEcho","sourceId":"loc6/02-voices-that-shouldnt-be","scriptPack":"labyrinth_ai","objectId":"echo_balcony","actId":"maze.answerSisterEcho","saveKey":"maze:oz1.loc6.02:balcony","requires":"lightEchoVein","replayAt":"by_balcony","action":"answerSisterEchoAction","before":"answerSisterEcho","after":"answerSisterEchoAfter"}
+  ]
+}

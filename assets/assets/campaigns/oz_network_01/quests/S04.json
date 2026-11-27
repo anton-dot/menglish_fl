@@ -1,0 +1,12 @@
+{
+  "id":"S04","rewardVersion":1,"optional":true,"prerequisites":["Q01.05"],"requiresStory":"schoolNotebook","replayAt":"by_ledger",
+  "journalTitle":{"en":"Whose is it?","ru":"Чья это вещь?"},
+  "objectives":[
+    {"id":"request","mapId":"mf.lost_items","objectId":"found_desk","interactionId":"read_claim","event":"dialogueBeatCompleted","requires":[],"journalTitle":{"en":"Take the schoolyard side gate and read the note at lost property","ru":"Пройти через боковую калитку школы и прочитать записку в бюро находок"}},
+    {"id":"handle","mapId":"mf.lost_items","objectId":"found_bench","interactionId":"hear_handle","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Ask Eli what he saw by the boot bench","ru":"Спросить Эли, что он видел у скамьи для обуви"}},
+    {"id":"rain","mapId":"mf.lost_items","objectId":"found_window","interactionId":"hear_rain","event":"dialogueBeatCompleted","requires":["request"],"journalTitle":{"en":"Ask the teacher what happened in the rain","ru":"Спросить учительницу, что случилось в дождь"}},
+    {"id":"choose","mapId":"mf.lost_items","objectId":"found_green","interactionId":"reserve_umbrella","event":"dialogueBeatCompleted","requires":["handle","rain"],"journalTitle":{"en":"Use both clues to choose one thing from the rack","ru":"По двум уликам выбрать нужную вещь на стойке"}},
+    {"id":"return","mapId":"mf.lost_items","objectId":"found_desk","interactionId":"return_to_owner","event":"dialogueBeatCompleted","requires":["choose"],"journalTitle":{"en":"Name the owner at the lost-property desk","ru":"Назвать владельца у стола бюро находок"}}
+  ],
+  "rewardItems":{},"completionFlags":["school_umbrella_returned"]
+}

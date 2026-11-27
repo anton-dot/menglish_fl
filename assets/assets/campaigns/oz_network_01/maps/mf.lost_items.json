@@ -1,0 +1,18 @@
+{
+  "id":"mf.lost_items","regionId":"memory_field","sceneId":"oz.lost_property.v1",
+  "entryPoints":[
+    {"id":"from_school","position":{"x":0,"z":12.5},"cameraYaw":0},
+    {"id":"by_ledger","position":{"x":0,"z":5.7},"cameraYaw":0}
+  ],
+  "objectIds":["yard_gate","found_desk","found_bench","found_window","found_blue","found_green","found_can"],
+  "interactions":[
+    {"id":"back_to_yard","objectId":"yard_gate","kind":"travel"},
+    {"id":"read_claim","objectId":"found_desk","kind":"inspect"},
+    {"id":"hear_handle","objectId":"found_bench","kind":"talk"},
+    {"id":"hear_rain","objectId":"found_window","kind":"talk"},
+    {"id":"compare_blue","objectId":"found_blue","kind":"inspect"},
+    {"id":"reserve_umbrella","objectId":"found_green","kind":"inspect"},
+    {"id":"compare_can","objectId":"found_can","kind":"inspect"},
+    {"id":"return_to_owner","objectId":"found_desk","kind":"talk"}
+  ]
+}

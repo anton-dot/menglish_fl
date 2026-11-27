@@ -1,0 +1,34 @@
+{
+  "id":"gl.leon_pocket",
+  "regionId":"glass_lands",
+  "sceneId":"oz.leon_pocket.v2",
+  "entryPoints":[
+    {"id":"from_garden","position":{"x":0,"z":12.45},"cameraYaw":-0.22},
+    {"id":"from_beds","position":{"x":8.85,"z":7.45},"cameraYaw":-0.92},
+    {"id":"by_slot","position":{"x":-4.4,"z":-8.7},"cameraYaw":0},
+    {"id":"by_moon","position":{"x":-3.75,"z":-5.65},"cameraYaw":0},
+    {"id":"by_twin","position":{"x":-4.7,"z":-1.7},"cameraYaw":0},
+    {"id":"by_low","position":{"x":-3.6,"z":2.5},"cameraYaw":0},
+    {"id":"by_lead","position":{"x":2.9,"z":7.4},"cameraYaw":0},
+    {"id":"by_welcome","position":{"x":6,"z":6},"cameraYaw":0}
+  ],
+  "objectIds":["garden_return","speaking_slot","moon_wheel","twin_grip","low_handle","bell_stand","striped_stone","reed_trellis"],
+  "interactions":[
+    {"id":"back","objectId":"garden_return","kind":"travel"},
+    {"id":"to_beds","objectId":"reed_trellis","kind":"travel"},
+    {"id":"slot","objectId":"speaking_slot","kind":"talk"},
+    {"id":"moon","objectId":"moon_wheel","kind":"activate"},
+    {"id":"twin","objectId":"twin_grip","kind":"talk"},
+    {"id":"low","objectId":"low_handle","kind":"activate"},
+    {"id":"lead","objectId":"bell_stand","kind":"activate"},
+    {"id":"welcome","objectId":"striped_stone","kind":"talk"}
+  ],
+  "storyLinks":[
+    {"id":"hearPocketLeon","sourceId":"loc4/03-leon-in-the-glass","scriptPack":"glass_lands","objectId":"speaking_slot","actId":"glass.hearPocketLeon","saveKey":"glass:oz1.loc4.03:slot","requires":"glassSecondTrail","replayAt":"by_slot","action":"hearPocket","before":"slotSilent","after":"nameHeard"},
+    {"id":"turnMoonSeal","sourceId":"loc4/03-leon-in-the-glass","objectId":"moon_wheel","actId":"glass.turnMoonSeal","saveKey":"glass:oz1.loc4.03:moon","requires":"hearPocketLeon","replayAt":"by_moon","action":"turnMoon","before":"moonWait","after":"moonRaised"},
+    {"id":"slideTwinSeal","sourceId":"loc4/03-leon-in-the-glass","scriptPack":"glass_lands","objectId":"twin_grip","actId":"glass.slideTwinSeal","saveKey":"glass:oz1.loc4.03:twin","requires":"turnMoonSeal","replayAt":"by_twin","action":"slidePair","before":"pairWait","after":"pairOpen"},
+    {"id":"foldLowSeal","sourceId":"loc4/03-leon-in-the-glass","objectId":"low_handle","actId":"glass.foldLowSeal","saveKey":"glass:oz1.loc4.03:low","requires":"slideTwinSeal","replayAt":"by_low","action":"foldHandle","before":"lowWait","after":"lowFlat"},
+    {"id":"guidePocketLeon","sourceId":"loc4/03-leon-in-the-glass","objectId":"bell_stand","actId":"glass.guidePocketLeon","saveKey":"glass:oz1.loc4.03:lead","requires":"foldLowSeal","replayAt":"by_lead","action":"ringOnce","before":"bellWait","after":"leonOutside"},
+    {"id":"welcomeLeon","sourceId":"loc4/03-leon-in-the-glass","scriptPack":"glass_lands","objectId":"striped_stone","actId":"glass.welcomeLeon","saveKey":"glass:oz1.loc4.03:welcome","requires":"guidePocketLeon","replayAt":"by_welcome","action":"welcomeLion","before":"emptyStone","after":"leonJoined"}
+  ]
+}

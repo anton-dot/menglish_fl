@@ -1,0 +1,33 @@
+{
+  "id":"mf.mist_grove","regionId":"memory_field","sceneId":"oz.mist_grove.v3",
+  "entryPoints":[
+    {"id":"from_clearing","position":{"x":0,"z":19},"cameraYaw":0},
+    {"id":"by_shell","position":{"x":-4,"z":-1},"cameraYaw":-0.5},
+    {"id":"by_pen","position":{"x":-8,"z":-10},"cameraYaw":-0.7},
+    {"id":"by_cushion","position":{"x":-1,"z":-17},"cameraYaw":0},
+    {"id":"by_pack","position":{"x":8,"z":-11},"cameraYaw":0.7},
+    {"id":"by_gap","position":{"x":5,"z":-2},"cameraYaw":-0.6},
+    {"id":"by_arch","position":{"x":12,"z":-17},"cameraYaw":3.14},
+    {"id":"by_album","position":{"x":6.7,"z":-5.3},"cameraYaw":0}
+  ],
+  "objectIds":["clearing_path","mist_shell","ink_stone","moss_seat","bag_hook","mist_gap","school_arch","album_eli","album_bag"],
+  "interactions":[
+    {"id":"leave_grove","objectId":"clearing_path","kind":"travel"},
+    {"id":"find_friend","objectId":"mist_shell","kind":"talk"},
+    {"id":"describe_pen","objectId":"ink_stone","kind":"inspect"},
+    {"id":"describe_cushion","objectId":"moss_seat","kind":"inspect"},
+    {"id":"describe_pack","objectId":"bag_hook","kind":"inspect"},
+    {"id":"free_friend","objectId":"mist_gap","kind":"talk"},
+    {"id":"enter_school","objectId":"school_arch","kind":"travel"},
+    {"id":"offer_album","objectId":"album_eli","kind":"talk"},
+    {"id":"show_scraps","objectId":"album_eli","kind":"talk"},
+    {"id":"read_bag_print","objectId":"album_bag","kind":"inspect"}
+  ],
+  "storyLinks":[
+    {"id":"findEli","scriptPack":"memory_field","sourceId":"loc2/05-a-friend-from-the-past","objectId":"mist_shell","actId":"memory.findEli","saveKey":"memory:oz1.loc2.05:shell","requires":"hearEli","replayAt":"by_shell","action":"answerCall","before":"quietReeds","after":"eliWaiting"},
+    {"id":"inkMemory","scriptPack":"memory_field","sourceId":"loc2/06-let’s-describe-things","objectId":"ink_stone","actId":"memory.inkMemory","saveKey":"memory:oz1.loc2.06:pen","requires":"findEli","replayAt":"by_pen","action":"nameObject","before":"silentObject","after":"inkLit"},
+    {"id":"softMemory","scriptPack":"memory_field","sourceId":"loc2/06-let’s-describe-things","objectId":"moss_seat","actId":"memory.softMemory","saveKey":"memory:oz1.loc2.06:cushion","requires":"inkMemory","replayAt":"by_cushion","action":"nameObject","before":"silentObject","after":"seatLit"},
+    {"id":"carryMemory","scriptPack":"memory_field","sourceId":"loc2/06-let’s-describe-things","objectId":"bag_hook","actId":"memory.carryMemory","saveKey":"memory:oz1.loc2.06:pack","requires":"softMemory","replayAt":"by_pack","action":"nameObject","before":"silentObject","after":"packLit"},
+    {"id":"freeEli","scriptPack":"memory_field","sourceId":"loc2/06-let’s-describe-things","objectId":"mist_gap","actId":"memory.freeEli","saveKey":"memory:oz1.loc2.06:release","requires":"carryMemory","replayAt":"by_gap","action":"guideEli","before":"closedGap","after":"eliSafe"}
+  ]
+}
