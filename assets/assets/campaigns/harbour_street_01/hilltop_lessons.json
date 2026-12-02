@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "lessons": {
+    "welcome": {
+      "speaker": "Ms Rowan", "topic": "Ready for class",
+      "words": {"desk":"парта", "bag":"сумка", "notebook":"тетрадь", "pencil":"карандаш", "chair":"стул", "ruler":"линейка"},
+      "turns": [
+        {"line":"Good morning! Put your bag under your desk and open your notebook. Where will your bag go?",
+         "ru":"Доброе утро! Поставь сумку под парту и открой тетрадь. Куда ты поставишь сумку?",
+         "choices":["On top of the desk.","Under my desk."], "correct":1, "hint":"Listen for the word under. It means below."}
+      ],
+      "pictures":["desk","bag","pencil","chair"],
+      "rounds":2, "modes":["translate","reverse","verify","listen","listen_native","picture","match"]
+    },
+    "art": {
+      "speaker":"Studio notebook", "topic":"At the easel",
+      "words":{"brush":"кисть","paint":"краска","canvas":"холст","palette":"палитра","easel":"мольберт"},
+      "turns":[{"line":"The canvas is on the easel. Put some paint on your palette and pick up a brush. Ready to paint?",
+                "ru":"Холст стоит на мольберте. Выдави немного краски на палитру и возьми кисть. Готов рисовать?"}],
+      "pictures":["brush","paint","palette","easel"],
+      "rounds":2, "modes":["reverse","translate","listen","verify","listen_native","picture","match"]
+    },
+    "science": {
+      "speaker":"Lab notebook", "topic":"Look a little closer",
+      "words":{"microscope":"микроскоп","slide":"предметное стекло","lens":"линза","leaf":"лист растения","sample":"образец"},
+      "turns":[{"line":"This leaf is our sample. Put it on the slide and look through the lens of the microscope. What are we looking at?",
+                "ru":"Этот лист служит нам образцом. Положи его на предметное стекло и посмотри в линзу микроскопа. Что мы рассматриваем?",
+                "choices":["A leaf.","A paint brush."],"correct":0,"hint":"The sample came from a plant."}],
+      "pictures":["microscope","slide","lens","leaf"],
+      "rounds":2, "modes":["translate","verify","reverse","listen","listen_native","picture","match"]
+    },
+    "reading": {
+      "speaker":"Sam · Conversation club",
+      "sourceStop":{"level":"A2","map":"square","actor":"sam"},
+      "rounds":2, "modes":["reverse","listen","verify","translate","listen_native","match"]
+    }
+  }
+}

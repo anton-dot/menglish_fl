@@ -1,0 +1,47 @@
+{
+  "id": "quayside",
+  "maps": [
+    {
+      "id": "square",
+      "file": "square.json"
+    },
+    {
+      "id": "bakery",
+      "file": "bakery.json"
+    },
+    {
+      "id": "library",
+      "file": "library.json"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "enter_bakery",
+      "fromMapId": "square",
+      "exitObjectId": "bakery_door",
+      "toMapId": "bakery",
+      "entryAnchorId": "entrance"
+    },
+    {
+      "id": "leave_bakery",
+      "fromMapId": "bakery",
+      "exitObjectId": "street_door",
+      "toMapId": "square",
+      "entryAnchorId": "outside_bakery"
+    },
+    {
+      "id": "enter_library",
+      "fromMapId": "square",
+      "exitObjectId": "library_door",
+      "toMapId": "library",
+      "entryAnchorId": "entrance"
+    },
+    {
+      "id": "leave_library",
+      "fromMapId": "library",
+      "exitObjectId": "street_door",
+      "toMapId": "square",
+      "entryAnchorId": "outside_library"
+    }
+  ]
+}

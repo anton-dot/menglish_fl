@@ -1,0 +1,31 @@
+{
+  "id": "bakery",
+  "regionId": "quayside",
+  "sceneId": "bakery",
+  "entryPoints": [
+    {
+      "id": "entrance",
+      "position": {
+        "x": 0,
+        "z": 3
+      },
+      "cameraYaw": 0
+    }
+  ],
+  "objectIds": [
+    "jo",
+    "street_door"
+  ],
+  "interactions": [
+    {
+      "id": "talk_jo",
+      "objectId": "jo",
+      "kind": "talk"
+    },
+    {
+      "id": "use_street_door",
+      "objectId": "street_door",
+      "kind": "travel"
+    }
+  ]
+}

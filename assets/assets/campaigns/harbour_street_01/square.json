@@ -1,0 +1,65 @@
+{
+  "id": "square",
+  "regionId": "quayside",
+  "sceneId": "square",
+  "entryPoints": [
+    {
+      "id": "bus_stop",
+      "position": {
+        "x": -7,
+        "z": 6.4
+      },
+      "cameraYaw": 0
+    },
+    {
+      "id": "outside_bakery",
+      "position": {
+        "x": -7,
+        "z": -2
+      },
+      "cameraYaw": 3.141592653589793
+    },
+    {
+      "id": "outside_library",
+      "position": {
+        "x": 7,
+        "z": -2
+      },
+      "cameraYaw": 3.141592653589793
+    }
+  ],
+  "objectIds": [
+    "sam",
+    "bakery_door",
+    "library_door",
+    "market_board",
+    "quay_rail"
+  ],
+  "interactions": [
+    {
+      "id": "talk_sam",
+      "objectId": "sam",
+      "kind": "talk"
+    },
+    {
+      "id": "use_bakery_door",
+      "objectId": "bakery_door",
+      "kind": "travel"
+    },
+    {
+      "id": "use_library_door",
+      "objectId": "library_door",
+      "kind": "travel"
+    },
+    {
+      "id": "inspect_market",
+      "objectId": "market_board",
+      "kind": "inspect"
+    },
+    {
+      "id": "inspect_quay",
+      "objectId": "quay_rail",
+      "kind": "inspect"
+    }
+  ]
+}

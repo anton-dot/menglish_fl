@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "harbour_street_01",
+  "contentVersion": "1.0",
+  "prototype": true,
+  "source": {
+    "moduleId": "city_english",
+    "storyId": "breakfast_club"
+  },
+  "entry": {
+    "regionId": "quayside",
+    "mapId": "square",
+    "anchorId": "bus_stop"
+  },
+  "requiredCapabilities": [
+    "city.dialogue.v1"
+  ],
+  "regions": [
+    {
+      "id": "quayside",
+      "file": "quayside.json"
+    }
+  ]
+}

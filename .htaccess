@@ -1,4 +1,6 @@
 RewriteEngine on
+AddType application/wasm .wasm
+RewriteRule ^alderbay-lab/ - [L]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule . /index.html [L]

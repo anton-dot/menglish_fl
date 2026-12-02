@@ -1,0 +1,31 @@
+{
+  "id": "library",
+  "regionId": "quayside",
+  "sceneId": "library",
+  "entryPoints": [
+    {
+      "id": "entrance",
+      "position": {
+        "x": 0,
+        "z": 3
+      },
+      "cameraYaw": 0
+    }
+  ],
+  "objectIds": [
+    "maya",
+    "street_door"
+  ],
+  "interactions": [
+    {
+      "id": "talk_maya",
+      "objectId": "maya",
+      "kind": "talk"
+    },
+    {
+      "id": "use_street_door",
+      "objectId": "street_door",
+      "kind": "travel"
+    }
+  ]
+}

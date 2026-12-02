@@ -1,0 +1,220 @@
+[
+  {
+    "level": "A2",
+    "title": "The breakfast club",
+    "brief": "It is your first morning in Kite City. Maya is setting up breakfast at the library. Meet Sam at the bus stop and find out what to bring.",
+    "stops": [
+      {
+        "actor": "sam",
+        "map": "square",
+        "task": "Meet Sam at the bus stop.",
+        "topic": "Finding your way",
+        "words": {
+          "across the road": "через дорогу",
+          "next door": "по соседству",
+          "striped awning": "полосатый навес"
+        },
+        "turns": [
+          {
+            "line": "Morning! Maya needs some bread for the breakfast club. Do you know the way to the bakery?",
+            "ru": "Доброе утро! Майе нужен хлеб для клуба завтраков. Ты знаешь дорогу в пекарню?",
+            "choices": [
+              "Not yet. Is it far from here?",
+              "Yes, the bus leaves at ten."
+            ],
+            "correct": 0,
+            "hint": "You need directions, not a departure time."
+          },
+          {
+            "line": "Not far. Cross the road. See the striped awning? That's the bakery. The library is next door, under the clock.",
+            "ru": "Недалеко. Перейди дорогу. Видишь полосатый навес? Там пекарня. Библиотека по соседству, под часами.",
+            "choices": [
+              "So I buy the bread under the clock?",
+              "The striped awning first, then the clock. Thanks!"
+            ],
+            "correct": 1,
+            "hint": "The clock marks the library, not the bakery."
+          }
+        ],
+        "ending": "That's it. Ask Jo for Maya's order."
+      },
+      {
+        "actor": "jo",
+        "map": "bakery",
+        "task": "Collect Maya's order at the bakery.",
+        "topic": "Collecting an order",
+        "words": {
+          "bread roll": "булочка",
+          "a bag": "пакет",
+          "paid for": "оплачено"
+        },
+        "turns": [
+          {
+            "line": "Hello! Are you here for Maya's order, or would you like to buy something for yourself?",
+            "ru": "Привет! Ты за заказом Майи или хочешь купить что-нибудь для себя?",
+            "choices": [
+              "A coffee for me, please.",
+              "I'm here for Maya's order, please."
+            ],
+            "correct": 1,
+            "hint": "You are collecting breakfast for the library."
+          },
+          {
+            "line": "Here are six bread rolls in a bag. Maya has already paid for them.",
+            "ru": "Вот шесть булочек в пакете. Майя уже заплатила за них.",
+            "choices": [
+              "Thank you. I'll take the bag to the library.",
+              "How much do I still need to pay?"
+            ],
+            "correct": 0,
+            "hint": "Already paid means you do not need to pay again."
+          }
+        ],
+        "ending": "Here's your bag. The library is next door."
+      },
+      {
+        "actor": "maya",
+        "map": "library",
+        "task": "Bring the bag to Maya in the library.",
+        "topic": "Offering help",
+        "words": {
+          "by the window": "у окна",
+          "shelf": "полка",
+          "set the table": "накрывать на стол"
+        },
+        "turns": [
+          {
+            "line": "You found us! What have you brought for breakfast?",
+            "ru": "Ты нас нашёл! Что у нас на завтрак?",
+            "choices": [
+              "Six bread rolls from Jo's bakery.",
+              "Six tickets for the bus."
+            ],
+            "correct": 0,
+            "hint": "Think about what was inside Jo's bag."
+          },
+          {
+            "line": "Lovely. Could you put the bag on the table by the window? The shelf is for books.",
+            "ru": "Отлично. Положишь пакет на стол у окна? Полка для книг.",
+            "choices": [
+              "I'll put it on the bookshelf.",
+              "Of course. On the table by the window."
+            ],
+            "correct": 1,
+            "hint": "Listen for the place Maya names after 'on the table'."
+          }
+        ],
+        "ending": "Breakfast is ready. Pull up a chair!"
+      }
+    ]
+  },
+  {
+    "level": "B1",
+    "title": "When the van breaks down",
+    "brief": "The breakfast club has more guests today. You promised Maya twelve rolls by ten. At the bus stop, Sam has news about the delivery van.",
+    "stops": [
+      {
+        "actor": "sam",
+        "map": "square",
+        "task": "Ask Sam what happened to the delivery.",
+        "topic": "Explaining a delay",
+        "words": {
+          "break down": "сломаться",
+          "on foot": "пешком",
+          "in time": "вовремя"
+        },
+        "turns": [
+          {
+            "line": "The delivery van broke down this morning. It won't reach the bakery until eleven.",
+            "ru": "Сегодня утром фургон сломался. Он доберётся до пекарни только к одиннадцати.",
+            "choices": [
+              "That's fine. Breakfast starts at noon.",
+              "That means we'll miss ten. Is there another way to collect the order?"
+            ],
+            "correct": 1,
+            "hint": "Your deadline is ten; the van arrives an hour later."
+          },
+          {
+            "line": "Jo still has some bread at the shop across the road. It's quicker to go on foot than wait for the van.",
+            "ru": "У Джо ещё есть хлеб в лавке через дорогу. Быстрее дойти пешком, чем ждать фургон.",
+            "choices": [
+              "I'll walk over and ask what she can offer.",
+              "I'll tell Maya the van arrived early."
+            ],
+            "correct": 0,
+            "hint": "Make a plan using the bread that is available now."
+          }
+        ],
+        "ending": "Good idea. Look for the striped awning."
+      },
+      {
+        "actor": "jo",
+        "map": "bakery",
+        "task": "Agree on a replacement with Jo.",
+        "topic": "Negotiating a substitute",
+        "words": {
+          "instead": "вместо",
+          "slice": "ломтик",
+          "enough": "достаточно"
+        },
+        "turns": [
+          {
+            "line": "I've only got eight rolls left. I can add a loaf instead of the four missing rolls. Would that work?",
+            "ru": "У меня осталось только восемь булочек. Могу добавить буханку вместо четырёх недостающих. Подойдёт?",
+            "choices": [
+              "It might. How many slices can we get from the loaf?",
+              "Great, so you've got twelve rolls after all."
+            ],
+            "correct": 0,
+            "hint": "Check whether the substitute will feed the remaining guests."
+          },
+          {
+            "line": "At least eight slices. That gives the four other guests two slices each, at no extra cost.",
+            "ru": "Не меньше восьми ломтиков. Значит, ещё четырём гостям достанется по два, без доплаты.",
+            "choices": [
+              "Let's leave the loaf here and just take the eight rolls.",
+              "That should be enough. I'll explain the change to Maya."
+            ],
+            "correct": 1,
+            "hint": "Eight rolls alone would leave four people without breakfast."
+          }
+        ],
+        "ending": "All packed: eight rolls and one loaf. Thank you for checking."
+      },
+      {
+        "actor": "maya",
+        "map": "library",
+        "task": "Explain the change to Maya before breakfast.",
+        "topic": "Reporting back",
+        "words": {
+          "manage to": "суметь",
+          "share": "разделить",
+          "rather than": "вместо того чтобы"
+        },
+        "turns": [
+          {
+            "line": "You're back in time! Did you manage to get all twelve rolls?",
+            "ru": "Ты успел! Удалось достать все двенадцать булочек?",
+            "choices": [
+              "Not exactly. The van broke down, so Jo gave us eight rolls and a loaf.",
+              "Yes. We waited until eleven and got the whole order."
+            ],
+            "correct": 0,
+            "hint": "Explain both the delay and what you actually brought."
+          },
+          {
+            "line": "I see. How can we make sure all twelve guests get some bread?",
+            "ru": "Понятно. Как сделать так, чтобы хлеб достался всем двенадцати гостям?",
+            "choices": [
+              "Let's keep the loaf for tomorrow.",
+              "Give eight guests a roll each and share the loaf between the other four."
+            ],
+            "correct": 1,
+            "hint": "Use both kinds of bread in your plan."
+          }
+        ],
+        "ending": "That works. Nobody has to wait for the van. Let's open the doors!"
+      }
+    ]
+  }
+]
