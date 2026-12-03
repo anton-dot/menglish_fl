@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html style="padding: 0px;margin: 0px; background-color: #AC83F5;">
+<html>
 
 <head>
   <!--
@@ -16,6 +16,36 @@
     the `--base-href` argument provided to `flutter build`.
   -->
   <base href="/">
+  <link rel="preload" as="image" href="assets/assets/images/logo/adventure_landscape.webp">
+  <style>
+    html, body { margin: 0; background: #102236; }
+    #startup {
+      --unit: min(10vw, 11vh, 64px);
+      position: fixed; inset: 0; display: flex; align-items: center; pointer-events: none;
+      background: linear-gradient(to right, #0a1b3099, transparent),
+        #102236 url("assets/assets/images/logo/adventure_landscape.webp") center / cover no-repeat;
+    }
+    #startup .brand {
+      width: 50%; display: flex; flex-direction: column; align-items: center;
+      font: bold var(--unit)/1.08 sans-serif; color: #fff5df;
+    }
+    #startup img { width: 1.6em; height: 1.6em; object-fit: contain; margin-bottom: .15em; }
+    #startup .track { width: 2.8em; margin-top: .3em; height: 3px; background: #32475b; overflow: hidden; }
+    @media (orientation: portrait) {
+      #startup {
+        background-image: linear-gradient(to bottom, #0a1b3099, transparent),
+          url("assets/assets/images/logo/adventure_landscape.webp");
+        background-position: center, 75% center;
+      }
+      #startup .brand { width: 100%; }
+    }
+    #startup .track::before {
+      content: ""; display: block; height: 100%; width: 40%; background: #ffd36d;
+      animation: travel 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes travel { to { transform: translateX(150%); } }
+    @media (prefers-reduced-motion: reduce) { #startup .track::before { animation: none; } }
+  </style>
   <link rel="canonical" href="https://menglish.kurakin.pro/">
   <script>
     // Restore the deep link before Flutter reads the browser's initial route.
@@ -65,7 +95,7 @@
   <!-- /Yandex.Metrika counter -->
 </head>
 
-<body style="padding: 0px;margin: 0px;">
+<body>
   <!-- <script>
     if (
       navigator.userAgent.indexOf("Safari") !== -1 &&
@@ -84,14 +114,19 @@
       };
     }
   </script> -->
+  <div id="startup" role="status" aria-label="Loading MEnglish">
+    <div class="brand" aria-hidden="true">
+      <img src="assets/assets/images/logo/me_logo.png" alt="">
+      MEnglish
+      <span class="track"></span>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', () => {
+      document.getElementById('startup')?.remove();
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
-  <div style="display: flex; height: 70vh; padding: 0px;margin: 0px; align-items: center; justify-content: center;">
-    <!-- <img src="img/me_eng_1.svg" style="height: 40vh"></div> -->
-    <img src="img/me_logo.png" style="height: 40vh">
-  </div>
-  <h1 style="color: white; text-align: center;">Loading MEnglish, please wait...</h1>
-
-  </div>
 </body>
 
 </html>
