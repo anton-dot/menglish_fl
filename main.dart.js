@@ -142450,7 +142450,7 @@ var $async$es=A.o(function(a,b){if(a===1)return A.k(b,r)
 for(;;)switch(s){case 0:s=2
 return A.h(A.pG(),$async$es)
 case 2:q.a=b
-q.b=new A.aec("Menglish","Menglish.web","1.10.4-web","44")
+q.b=new A.aec("Menglish","Menglish.web","1.11.0-web","45")
 p=$.cmI().$0()
 o=$.cmK().$0()
 n=$.cmJ().$0()
