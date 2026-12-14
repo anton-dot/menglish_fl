@@ -17,30 +17,39 @@
   -->
   <base href="/">
   <link rel="preload" as="image" href="assets/assets/images/logo/adventure_landscape.webp">
+  <link rel="preload" as="image" href="assets/assets/images/logo/menglish_icon.png">
   <style>
     html, body { margin: 0; background: #102236; }
     #startup {
-      --unit: min(10vw, 11vh, 64px);
-      position: fixed; inset: 0; display: flex; align-items: center; pointer-events: none;
-      background: linear-gradient(to right, #0a1b3099, transparent),
-        #102236 url("assets/assets/images/logo/adventure_landscape.webp") center / cover no-repeat;
+      --unit: min(10vw, 12vh, 92px);
+      position: fixed; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, #15103ba0, transparent 76%),
+        #102236 url("assets/assets/images/logo/adventure_landscape.webp") 60% center / cover no-repeat;
     }
     #startup .brand {
-      width: 50%; display: flex; flex-direction: column; align-items: center;
-      font: bold var(--unit)/1.08 sans-serif; color: #fff5df;
+      position: absolute; inset: 0 47% 12% 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font: bold var(--unit)/1.08 Roboto, sans-serif; letter-spacing: -.035em; color: #fffaf1;
     }
-    #startup img { width: 1.6em; height: 1.6em; object-fit: contain; margin-bottom: .15em; }
-    #startup .track { width: 2.8em; margin-top: .3em; height: 3px; background: #32475b; overflow: hidden; }
+    #startup img {
+      width: 1.92em; height: 1.92em; object-fit: contain;
+      margin-bottom: .2em;
+    }
+    #startup .track {
+      width: 2.6em; margin-top: .38em; height: 3px; border-radius: 2px;
+      background: #ffffff40; overflow: hidden;
+    }
     @media (orientation: portrait) {
       #startup {
-        background-image: linear-gradient(to bottom, #0a1b3099, transparent),
+        --unit: min(13vw, 9.2vh, 92px);
+        background-image: linear-gradient(to bottom, #15103ba0, transparent 76%),
           url("assets/assets/images/logo/adventure_landscape.webp");
-        background-position: center, 75% center;
+        background-position: center, 68% center;
       }
-      #startup .brand { width: 100%; }
+      #startup .brand { inset: 0 0 46%; }
     }
     #startup .track::before {
-      content: ""; display: block; height: 100%; width: 40%; background: #ffd36d;
+      content: ""; display: block; height: 100%; width: 40%; background: #ffb52d;
       animation: travel 1.5s ease-in-out infinite alternate;
     }
     @keyframes travel { to { transform: translateX(150%); } }
@@ -116,7 +125,7 @@
   </script> -->
   <div id="startup" role="status" aria-label="Loading MEnglish">
     <div class="brand" aria-hidden="true">
-      <img src="assets/assets/images/logo/me_logo.png" alt="">
+      <img src="assets/assets/images/logo/menglish_icon.png" alt="">
       MEnglish
       <span class="track"></span>
     </div>
