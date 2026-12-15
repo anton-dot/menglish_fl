@@ -143680,7 +143680,7 @@ var $async$er=A.o(function(a,b){if(a===1)return A.k(b,r)
 for(;;)switch(s){case 0:s=2
 return A.h(A.nC(),$async$er)
 case 2:q.a=b
-q.b=new A.af_("Menglish","Menglish.web","1.11.1-web","46")
+q.b=new A.af_("Menglish","Menglish.web","1.11.0-web","45")
 p=$.cpZ().$0()
 o=$.cq0().$0()
 n=$.cq_().$0()
