@@ -63,8 +63,14 @@
       const target = new URL(location.origin);
       const url = new URL(route, target);
       if (url.origin === target.origin) history.replaceState(history.state, '', url.href);
-    }
-  </script>
+      }
+      // Old bookmarks may still contain the retired layout preference.
+      const startupUrl = new URL(location.href);
+      if (startupUrl.searchParams.has('tv')) {
+        startupUrl.searchParams.delete('tv');
+        history.replaceState(history.state, '', startupUrl.href);
+      }
+    </script>
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">

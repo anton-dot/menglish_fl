@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "background_color": "#102236",
     "theme_color": "#ffffff",

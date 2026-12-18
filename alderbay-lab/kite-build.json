@@ -1,0 +1,15 @@
+{
+  "target": "web",
+  "sources": "15cdc71d68fa9cda7e58e32d8e7150b079bbf802981b8e80b9b7e9e0749e2363",
+  "files": {
+    "index.html": "27220c899ea384c0472db1a82113948ed28e4dd270c2a69d8ffb241f713c4983",
+    "index.pck": "96ce34acbf956cc52475dfc90e201eb3d254072c0c434bc8741d239beb17fe6a",
+    "index.js": "8a7c7d57f7da69bb71da9de302480b87e4c7ecb467ce643665b4a288683cd18f",
+    "index.wasm": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547",
+    "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.png": "2ae039b061c68fcb1e2fe9c00eba9a906a3a50164542a4bd42d084d3b8d91023",
+    "index.icon.png": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5",
+    "index.apple-touch-icon.png": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+  }
+}
