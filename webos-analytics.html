@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>MEnglish LG webOS</title>
+</head>
+<body>
+<script>
+// menglish-lg-v1. This file runs only as a child of the packaged LG app.
+(() => {
+  if (window === window.parent) return;
+  const stream = 'G-LJ0LPD7EXR';
+  const actions = ['open', 'first_run', 'course', 'story', 'activity', 'campaign'];
+  const flags = 'SameSite=None; Secure; Partitioned';
+  let loading = false, loaded = false, configured = false;
+  window.dataLayer = [];
+  function gtag() { window.dataLayer.push(arguments); }
+
+  function cookiesAvailable() {
+    try {
+      document.cookie = 'me_lg_probe=1; Max-Age=10; ' + flags;
+      const ok = document.cookie.split('; ').includes('me_lg_probe=1');
+      document.cookie = 'me_lg_probe=; Max-Age=0; ' + flags;
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function load() {
+    if (loading) return;
+    loading = true;
+    const consent = {ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied'};
+    if (!cookiesAvailable()) consent.analytics_storage = 'denied';
+    gtag('consent', 'default', consent);
+    gtag('js', new Date());
+    const script = document.createElement('script');
+    script.async = true;
+    script.onload = () => {
+      loaded = true;
+      // file:// parents can have an opaque origin. Only acknowledge readiness.
+      window.parent.postMessage('menglish-lg-v1-ready', '*');
+    };
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + stream;
+    document.head.appendChild(script);
+  }
+
+  window.addEventListener('message', ({origin, source, data}) => {
+    if (source !== window.parent || (origin !== 'null' && !origin.startsWith('file://'))) return;
+    if (data === 'menglish-lg-v1-init') return load();
+    if (!loaded || !data || !actions.includes(data.event) ||
+        typeof data.version !== 'string' || !/^\d{1,9}\.\d{1,9}\.\d{1,9}-lg$/.test(data.version) ||
+        typeof data.build !== 'string' || !/^\d{1,15}$/.test(data.build)) return;
+
+    if (!configured) {
+      configured = true;
+      document.title = 'MEnglish LG webOS · ' + data.version + ' (' + data.build + ')';
+      gtag('config', stream, {
+        send_page_view: false, page_title: document.title, page_referrer: '',
+        page_location: location.origin + location.pathname,
+        cookie_domain: 'none', cookie_prefix: 'me_lg', cookie_flags: flags,
+        allow_google_signals: false, allow_ad_personalization_signals: false
+      });
+    }
+    const params = {send_to: stream, app_platform: 'lg_webos',
+      me_version: data.version, me_build: data.build};
+    // Only send catalog identifiers. Never copy arbitrary message fields or URLs.
+    for (const [key, value] of [['lang_ui', data.language],
+      ['content_id', data.content], ['activity_type', data.activity]]) {
+      if (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,90}$/.test(value)) params[key] = value;
+    }
+    if (data.event === 'open') gtag('event', 'page_view', params);
+    gtag('event', 'lg_webos_' + data.event, params);
+  });
+})();
+</script>
+</body>
+</html>
