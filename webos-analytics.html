@@ -12,7 +12,8 @@
 (() => {
   if (window === window.parent) return;
   const stream = 'G-LJ0LPD7EXR';
-  const actions = ['open', 'first_run', 'course', 'story', 'activity', 'campaign'];
+  const actions = ['open', 'first_run', 'course', 'story', 'activity', 'campaign',
+    'story_error', 'story_hint', 'story_retry', 'story_exit'];
   const flags = 'SameSite=None; Secure; Partitioned';
   let loading = false, loaded = false, configured = false;
   window.dataLayer = [];
@@ -71,6 +72,12 @@
     for (const [key, value] of [['lang_ui', data.language],
       ['content_id', data.content], ['activity_type', data.activity]]) {
       if (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,90}$/.test(value)) params[key] = value;
+    }
+    if (data.event.startsWith('story_')) {
+      for (const key of ['line', 'attempt', 'mechanic', 'reason', 'mode']) {
+        const value = data[key];
+        if (typeof value === 'string' && /^[a-zA-Z0-9_]{1,40}$/.test(value)) params[key] = value;
+      }
     }
     if (data.event === 'open') gtag('event', 'page_view', params);
     gtag('event', 'lg_webos_' + data.event, params);

@@ -1,0 +1,10 @@
+{
+  "id": "oz",
+  "CompatibilityVersion": 1,
+  "MinGameVersion": 1,
+  "MinBuild": 47,
+  "PreRelease": true,
+  "Entry": "res://oz/main.tscn",
+  "Delivery": "assets",
+  "SaveVersion": 1
+}

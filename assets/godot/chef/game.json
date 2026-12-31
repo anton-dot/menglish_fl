@@ -1,0 +1,54 @@
+{
+  "id": "chef",
+  "CompatibilityVersion": 1,
+  "MinBuild": 47,
+  "Delivery": "assets",
+  "PreRelease": true,
+  "MinGameVersion": 1,
+  "SaveVersion": 1,
+  "Entry": "res://chef/game.tscn",
+  "Platforms": [
+    "android",
+    "android-tv",
+    "windows",
+    "macos",
+    "web"
+  ],
+  "Card": {
+    "Title": "World Kitchen",
+    "Cover": "assets/images/activitytype/chef_world.webp",
+    "Description": {
+      "ru": "Откройте шесть ресторанов от Рима до Нью-Йорка. Освойте местные рецепты и улучшайте кухню.",
+      "en": "Open six restaurants from Rome to New York. Learn local dishes and upgrade your kitchen."
+    }
+  },
+  "Resources": [
+    "res://chef/game.tscn",
+    "res://chef/game.gd",
+    "res://chef/chef_model.gd",
+    "res://chef/chef_math.gd",
+    "res://chef/chef_review.gd",
+    "res://chef/plates.tscn",
+    "res://chef/plates.gd",
+    "res://chef/diner_shift.gd",
+    "res://chef/diner_levels.gd",
+    "res://chef/diner_lesson.gd",
+    "res://chef/diner_progress.gd",
+    "res://chef/diner_art.gd",
+    "res://chef/diner_cast.gd",
+    "res://chef/diner_panels.gd",
+    "res://chef/hud.gd",
+    "res://chef/restaurant.gd",
+    "res://chef/sculpt.gd",
+    "res://chef/tour.gd"
+  ],
+  "ExternalData": {
+    "art/cities_west.webp": "res://chef/cities_west.webp",
+    "art/cities_east.webp": "res://chef/cities_east.webp"
+  },
+  "Shared": [],
+  "WhatsNew": {
+    "ru": "В зале появился дайнер. Встречайте восемь новых гостей, пройдите шесть смен и научитесь принимать заказы по-английски.",
+    "en": "Visit the diner from the hall. Meet eight new regulars, complete six shifts and practise taking orders in English."
+  }
+}
